@@ -430,6 +430,11 @@ button.mutebtn{display:block;margin-top:3px;font-size:11.5px;padding:0}
 .pb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
 .pb-chip{font-size:12px;font-weight:600;border-radius:999px;padding:4px 11px}.pb-chip.ok{background:#d8f3e4;color:#17683f}.pb-chip.warn{background:#fdecc8;color:#8a5a00}
 .pb-status small{color:var(--muted);margin-left:6px}
+.pb-lhide{display:none!important}
+#quoteWorkspace>[data-lsec=totals]>h2{margin:16px 0 10px!important;padding:8px 14px!important;font-size:.95rem!important;border-radius:12px!important;box-shadow:none!important}
+#psQuotations #quoteWorkspace>[data-lsec=totals]>h2{box-shadow:none!important}
+.ql-head{margin:18px 2px 10px;font-size:1.05rem}
+@container (min-width:880px){#quoteBySales:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}#quoteBySales>*{margin:0!important;min-width:0}}
 .pb-grid{display:grid;grid-template-columns:minmax(320px,400px) 1fr;gap:14px;align-items:start}
 @media(max-width:1000px){.pb-grid{grid-template-columns:1fr}}
 .pb-left,.pb-right{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -2066,7 +2071,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
 .annual-stat,.annual-panel{border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);padding:16px}
 .annual-stat span,.annual-ordering-table small{display:block;color:var(--muted);font-size:.82rem}.annual-stat strong{display:block;margin-top:6px;font-size:clamp(1rem,2vw,1.25rem);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .annual-positive{color:#19816b}.annual-negative{color:#b94b42}
-.annual-panel{margin-top:12px}.annual-panel h3{margin:0 0 12px}.annual-series h4{margin:10px 0 5px}
+.annual-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7e0;color:#6b4e00;font-size:.9rem}.annual-panel{margin-top:12px}.annual-panel h3{margin:0 0 12px}.annual-series h4{margin:10px 0 5px}
 .annual-bar-row{display:grid;grid-template-columns:42px minmax(20px,1fr) minmax(120px,auto);align-items:center;gap:10px;margin:7px 0;font-size:.83rem}.annual-bar-row strong{text-align:right;font-variant-numeric:tabular-nums}
 .annual-track{background:#749c9126;border-radius:9px;height:9px}.annual-track i{display:block;height:100%;border-radius:inherit}.annual-base{background:#728d87}.annual-current{background:#229781}
 .annual-ordering-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -2093,9 +2098,9 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
 }
 
 #quoteWorkspace{container-type:inline-size}
-#quoteWorkspace>.cm-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}
-#quoteWorkspace>.cm-bar>*{min-width:0;width:100%}
-#quoteWorkspace>h2{margin:20px 0 12px;padding:14px 18px;border-radius:16px;background:#103a34;color:#f1fcf8}
+#quoteWorkspace>[data-lsec=filters]>.cm-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff)}
+#quoteWorkspace>[data-lsec=filters]>.cm-bar>*{min-width:0;width:100%}
+#quoteWorkspace>[data-lsec=totals]>h2{margin:20px 0 12px;padding:14px 18px;border-radius:16px;background:#103a34;color:#f1fcf8}
 #quoteCombined{padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff)}
 #quoteCombined .quote-breakdown-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #quoteCombined .quote-card,#quoteOwnerCards .quote-card{min-width:0;padding:14px;border:1px solid var(--line);border-radius:13px;box-shadow:none;background:var(--card,#fff)}
@@ -2112,7 +2117,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
 #quoteOwnerCards .quote-card[aria-pressed="true"]{outline:2px solid #229781;outline-offset:-2px}
 @container (max-width:680px){
 #quoteOwnerCards{grid-template-columns:repeat(2,minmax(0,1fr))}
-#quoteWorkspace>.cm-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+#quoteWorkspace>[data-lsec=filters]>.cm-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
 #quoteSearch{grid-column:1/-1}
 }
 @container (max-width:460px){#quoteCombined .quote-breakdown-grid{grid-template-columns:1fr}}
@@ -2234,12 +2239,12 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
         </div>
       </div>
     </div>
-    <section class="proposal-flow-pricing pf" aria-labelledby="pfTitle" style="--T:15.0s"><h2 id="pfTitle">Pricing Request Flow</h2><p class="pf-hint">Submit through the app and track the Request ID in Request Monitor. Sales PIC requests go to 1st Presales, except Best Price. Sales Managers and GMs route all requests to the Presales Manager, who can select an active Presales recipient for their own requests.</p><div class="pf-legend" aria-label="Roles"><span style="--c:#6d7df0">Customer</span><span style="--c:#f08a3c">Sales</span><span style="--c:#2f9fd8">TPS</span><span style="--c:#9a63d8">PS</span><span style="--c:#12a5a5">Presales</span><span style="--c:#e8588a">Presales Manager</span><span style="--c:#20a46a">Outcome</span></div><div class="pf-stage"><div class="pf-col"><div class="pf-card" style="--d:0.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">1</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></span></div><b>Customer</b><div class="pf-role">Request</div></div><div class="pf-r"><p>Submits needs and requirements to Sales.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:0.00s"></span></div><div class="pf-col"><div class="pf-card" style="--d:2.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">2</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span></div><b>Sales</b><div class="pf-role">Pricing needed</div></div><div class="pf-r"><p>Requests <b>Hardware &amp; Software</b> pricing for the customer response.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:2.50s"></span></div><div class="pf-col pf-branch"><span class="pf-brlabel">Parallel requests</span><div class="pf-card" style="--d:5.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">3</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span></div><b>TPS</b><div class="pf-full">Technical Product Specialist</div><div class="pf-role">Configuration</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Config]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><p>Sales submits Config / Sizing to 1st Presales, who coordinates the hardware, software and SOW with TPS as needed.</p></div></div><div class="pf-card" style="--d:5.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">3</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1"></circle></svg></span></div><b>PS</b><div class="pf-full">Product Specialist</div><div class="pf-role">Pricing</div></div><div class="pf-r"><p>Prepares <b>hardware and software pricing</b> for the configuration.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:5.00s"></span></div><div class="pf-col"><div class="pf-card" style="--d:7.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">4</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span></div><b>Presales</b><div class="pf-role">Check &amp; price</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Harga]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><ul><li>Checks the configuration and SOW</li><li>Prices <b>Services</b>, based on the SOW from TPS</li></ul></div></div><span aria-hidden="true" class="pf-arrow" style="--d:7.50s"></span></div><div class="pf-col"><div class="pf-card" style="--d:10.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">5</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></span></div><b>Presales Manager</b><div class="pf-role">Best price</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Best Price]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><p>Sales or a Sales Manager submits Best Price in the app. Request Monitor assigns it directly to the Presales Manager.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:10.00s"></span></div><div class="pf-col"><div class="pf-card pf-done" style="--d:12.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">6</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12l5 5 9-10"></path></svg></span></div><b>Price Ready</b><div class="pf-role">Quotation</div></div><div class="pf-r"><ul><li>Create quotation</li><li>Send to customer</li></ul><div class="pf-happy">Happy selling! 🎉</div></div></div></div></div><div class="fd-cc"><span class="fd-ccb">CC</span> <b>Presales</b> is included at every step to ensure technical fit, complete configurations, and proposal quality.</div></section>
+    <section class="proposal-flow-pricing pf" aria-labelledby="pfTitle" style="--T:15.0s"><h2 id="pfTitle">Pricing Request Flow</h2><p class="pf-hint">Submit through the app and track the Request ID in Request Monitor. Sales PIC requests go to 1st Presales, except Best Price. Sales Managers and GMs route all requests to the Presales Manager, who can select an active Presales recipient for their own requests. PS and TPS do not receive requests in the app; Presales coordinates with them directly.</p><div class="pf-legend" aria-label="Roles"><span style="--c:#6d7df0">Customer</span><span style="--c:#f08a3c">Sales</span><span style="--c:#2f9fd8">TPS</span><span style="--c:#9a63d8">PS</span><span style="--c:#12a5a5">Presales</span><span style="--c:#e8588a">Presales Manager</span><span style="--c:#20a46a">Outcome</span></div><div class="pf-stage"><div class="pf-col"><div class="pf-card" style="--d:0.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">1</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg></span></div><b>Customer</b><div class="pf-role">Request</div></div><div class="pf-r"><p>Submits needs and requirements to Sales.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:0.00s"></span></div><div class="pf-col"><div class="pf-card" style="--d:2.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">2</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><rect height="13" rx="2" width="18" x="3" y="7"></rect><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"></path></svg></span></div><b>Sales</b><div class="pf-role">Pricing needed</div></div><div class="pf-r"><p>Requests <b>Hardware &amp; Software</b> pricing for the customer response.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:2.50s"></span></div><div class="pf-col pf-branch"><span class="pf-brlabel">Parallel requests</span><div class="pf-card" style="--d:5.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">3</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"></path></svg></span></div><b>TPS</b><div class="pf-full">Technical Product Specialist</div><div class="pf-role">Configuration</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Config]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><p>Sales submits Config / Sizing to 1st Presales, who coordinates the hardware, software and SOW with TPS as needed.</p></div></div><div class="pf-card" style="--d:5.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">3</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 12V4h8l10 10-8 8z"></path><circle cx="7.5" cy="8.5" r="1"></circle></svg></span></div><b>PS</b><div class="pf-full">Product Specialist</div><div class="pf-role">Pricing</div></div><div class="pf-r"><p>Prepares <b>hardware and software pricing</b> for the configuration.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:5.00s"></span></div><div class="pf-col"><div class="pf-card" style="--d:7.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">4</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span></div><b>Presales</b><div class="pf-role">Check &amp; price</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Harga]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><ul><li>Checks the configuration and SOW</li><li>Prices <b>Services</b>, based on the SOW from TPS</li></ul></div></div><span aria-hidden="true" class="pf-arrow" style="--d:7.50s"></span></div><div class="pf-col"><div class="pf-card" style="--d:10.00s"><div class="pf-l"><div class="pf-top"><span class="pf-n">5</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></span></div><b>Presales Manager</b><div class="pf-role">Best price</div><div class="pf-meta"><span class="pf-tag" title="Tag subjek email ke tss.solution-architect-eri">[Best Price]</span><span class="pf-sla" title="Target respons, dipantau di Request Monitor">⏱ ≤ 4 jam</span></div></div><div class="pf-r"><p>Sales or a Sales Manager submits Best Price in the app. Request Monitor assigns it directly to the Presales Manager.</p></div></div><span aria-hidden="true" class="pf-arrow" style="--d:10.00s"></span></div><div class="pf-col"><div class="pf-card pf-done" style="--d:12.50s"><div class="pf-l"><div class="pf-top"><span class="pf-n">6</span><span aria-hidden="true" class="pf-ic"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12l5 5 9-10"></path></svg></span></div><b>Price Ready</b><div class="pf-role">Quotation</div></div><div class="pf-r"><ul><li>Create quotation</li><li>Send to customer</li></ul><div class="pf-happy">Happy selling! 🎉</div></div></div></div></div><div class="fd-cc"><span class="fd-ccb">CC</span> <b>Presales</b> is included at every step to ensure technical fit, complete configurations, and proposal quality.</div></section>
   </section>
 
   <section class="ps-sec" id="psCustomerHistory" hidden><header class="pghead customer-profile-header"><div><a id="customerProfileBack" href="#/presales/quotations">Back to Services Quota</a><h1 id="customerHistoryTitle" class="sech">Customer history</h1></div></header><div id="customerHistoryContent" aria-live="polite"></div></section>
   <section class="ps-sec" id="psQuotations" hidden>
-    <header class="pghead ps-head"><div><h1 class="sech">Services Quota</h1><p class="lead">Final service quotations that have already been submitted.</p></div><div class="cfg-act"><button type="button" id="quoteTrash" hidden aria-pressed="false">Trash</button><button type="button" class="primary" id="quoteUpload" hidden>Upload quotation</button></div></header>
+    <header class="pghead ps-head"><div><h1 class="sech">Services Quota</h1><p class="lead">Final service quotations that have already been submitted.</p></div><div class="cfg-act"><button type="button" id="quoteTrash" hidden aria-pressed="false">Trash</button><button type="button" id="quoteExport" hidden>Export Excel</button><button type="button" class="primary" id="quoteUpload" hidden>Upload quotation</button></div></header>
     <div id="annualCompareNav" class="prop-views" role="group" aria-label="Services Quota views" hidden><button type="button" id="quoteViewList" class="prop-view active" aria-pressed="true">Quotations</button><button type="button" id="quoteViewAnnual" class="prop-view" aria-pressed="false">Annual Comparison</button></div>
     <section id="annualCompare" hidden>
       <header class="annual-header"><div><h2>Annual Ordering Comparison</h2><p>Total ordering by service category</p></div>
@@ -2247,13 +2252,26 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       <div id="annualCompareResult" aria-live="polite"></div>
     </section>
     <div id="quoteWorkspace">
+    <div data-lsec="filters" data-ltitle="Search and filters">
     <div class="cm-bar"><input type="search" id="quoteSearch" aria-label="Search quotations" placeholder="Search customer, project or quotation number"><select id="quoteYear" aria-label="Submitted year"><option value="">All years</option></select><select id="quoteQuarter" aria-label="Submitted quarter"><option value="">All quarters</option><option value="1">Q1 · Jan–Mar</option><option value="2">Q2 · Apr–Jun</option><option value="3">Q3 · Jul–Sep</option><option value="4">Q4 · Oct–Dec</option></select></div>
+    </div>
+    <div data-lsec="target" data-ltitle="Annual Team Target">
     <section id="servicesQuota" hidden><header class="quota-head"><h2>Annual Team Target</h2><div><label>Year <select id="quotaYear"></select></label> <button type="button" id="quotaEdit" hidden>Set target</button></div></header><div id="quotaSummary" aria-live="polite"></div></section>
     <dialog id="quotaDialog" class="cfg-dlg" aria-labelledby="quotaDialogTitle"><form id="quotaTargetForm" class="sales-followup-form"><h2 id="quotaDialogTitle">Set annual target</h2><div class="field"><label for="quotaAmount">Annual team target (IDR)</label><input id="quotaAmount" name="amount" inputmode="numeric" autocomplete="off" required><small id="quotaAmountPreview"></small></div><p id="quotaError" role="alert"></p><div class="cfg-act"><button type="button" id="quotaCancel">Cancel</button><button type="submit" class="primary">Save target</button></div></form></dialog>
-
-    <h2>Submitted Quotations</h2><section id="quoteCombined" class="proposal-readiness" hidden></section><section id="quoteBySales" hidden></section>
+    </div>
+    <div data-lsec="totals" data-ltitle="Submitted quotation totals">
+    <h2>Submitted Quotations</h2><section id="quoteCombined" class="proposal-readiness" hidden></section>
+    </div>
+    <div data-lsec="tss" data-ltitle="TSS service cards">
     <div id="quoteOwnerCards" class="quote-owner-cards"></div><div id="quoteOwnerDetail" aria-live="polite"></div>
+    </div>
+    <div data-lsec="sales" data-ltitle="Services by Sales and Presales">
+    <section id="quoteBySales" hidden></section>
+    </div>
+    <div data-lsec="list" data-ltitle="Quotation list">
+    <h3 class="ql-head">Quotations</h3>
     <div class="quote-layout"><div id="quoteList" aria-live="polite"></div><div id="quoteDetail"></div></div>
+    </div>
     </div>
   </section>
   <section class="ps-sec" id="psProposal">
@@ -2283,12 +2301,13 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
 
   <section class="ps-sec" id="psCustom" hidden data-nocopy></section>
   <section class="ps-sec" id="psBuilder" hidden data-nocopy>
-    <header class="pghead ps-head"><div><div class="eyebrow">Admin only</div><h1 class="sech">Page Builder</h1><p class="lead">Add, change, remove, reorder and hide menu items and pages. Changes are saved as a draft and only reach the team after you press Publish.</p></div></header>
+    <header class="pghead ps-head"><div><div class="eyebrow">Admin only</div><h1 class="sech">Page Builder</h1><p class="lead">Add, change, remove, reorder and hide menu items, pages and the blocks of built-in pages. Changes are saved as a draft and only reach the team after you press Publish.</p></div></header>
     <div class="pb-bar"><span class="pb-status" id="pbStatus"></span><span style="flex:1"></span><button type="button" id="pbUndo">Undo</button><button type="button" id="pbRedo">Redo</button><button type="button" id="pbHistory">History</button><button type="button" id="pbTexts">Site texts</button><button type="button" id="pbAllTexts">All texts</button><button type="button" id="pbDiscard">Discard draft</button><button type="button" class="primary" id="pbPublish">Publish</button></div>
     <div class="pb-grid">
       <aside class="pb-left">
         <section class="home-panel"><header class="home-panel-head"><div><h3>Main menu</h3></div><span class="home-panel-note">top-level sections</span></header><div class="pb-list" id="pbTop"></div></section>
         <section class="home-panel"><header class="home-panel-head"><div><h3>Presales menu</h3></div><span class="home-panel-note">drag or use arrows · order applies inside each menu group</span></header><div class="pb-list" id="pbNav"></div></section>
+        <section class="home-panel"><header class="home-panel-head"><div><h3>Page layout</h3></div><span class="home-panel-note">reorder or hide the blocks of a built-in page</span></header><select id="pbLayPage" aria-label="Page" style="width:100%;margin-bottom:8px"></select><div class="pb-list" id="pbLay"></div></section>
         <section class="home-panel"><header class="home-panel-head"><div><h3>Custom pages</h3></div><button type="button" class="pb-addbtn" id="pbAddPage">+ Add page</button></header><div class="pb-list" id="pbPages"></div></section>
       </aside>
       <div class="pb-right">
@@ -2310,10 +2329,11 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     <div id="salesMonitorContent"></div>
   </section>
   <section class="ps-sec" id="psRequests" hidden>
-    <header class="pghead ps-head"><div><div class="eyebrow">Sales requests</div><h1 class="sech">Request Monitor</h1><p class="lead">Track requests emailed to the ERI Presales team and measure response times. Automatically assigned request types can be corrected.</p></div><div class="rq-hbtns"><details class="rq-new" id="rqNew"><summary class="btn">New request ▾</summary><div class="rq-newmenu" role="menu"></div></details><button type="button" class="btn" id="rqReload">Reload</button></div></header>
+    <header class="pghead ps-head"><div><div class="eyebrow">Sales requests</div><h1 class="sech">Request Monitor</h1><p class="lead">Track requests emailed to the ERI Presales team and measure response times. Automatically assigned request types can be corrected.</p></div><div class="rq-hbtns"><details class="rq-new" id="rqNew"><summary class="btn">New request ▾</summary><div class="rq-newmenu" role="menu"></div></details><button type="button" class="btn" id="rqExport">Export Excel</button><button type="button" class="btn" id="rqReload">Reload</button></div></header>
     <div class="cm-kpis rq-kpis" id="rqKpis"></div>
     <div class="cm-bar"><input type="search" id="rqSearch" placeholder="Search by subject, sales contact, or customer" aria-label="Search requests"><button type="button" class="cm-pill" data-rqf="all" aria-pressed="true">All</button><button type="button" class="cm-pill" data-rqf="new" aria-pressed="false">Awaiting response</button><button type="button" class="cm-pill" data-rqf="responded" aria-pressed="false">Responded</button><button type="button" class="cm-pill" data-rqf="done" aria-pressed="false">Completed</button><select id="rqType" aria-label="Request type"><option value="">All request types</option><option value="proposal">Proposal</option><option value="service">Services Pricing</option><option value="config">Config / Sizing</option><option value="bestprice">Best Price</option><option value="none">Unclassified</option></select><select id="rqAssigneeFilter" aria-label="Filter by assignee" hidden><option value="all">All assignees</option><option value="mine">Assigned to me</option><option value="unassigned">Unassigned</option></select></div>
     <section id="salesFollowups" hidden></section>
+    <section class="home-panel" id="rqTrend" hidden style="margin:12px 0"></section>
     <div class="cm-wrap"><div id="rqTable"></div></div>
   </section>
   <section class="ps-sec" id="psActivity" hidden data-nocopy>
@@ -2438,7 +2458,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
         <strong id="cemptyTitle">Loading customer list…</strong>
         <span id="cemptyText">Each customer has its own asset inventory: serial number, type, brand, warranty and EOSL.</span>
       </div>
-    <section class="inventory-analytics" id="inventoryAnalytics" hidden><h2>Inventory Analytics</h2><p class="lead">Includes active devices across all customers.</p><div class="charts dashwide" id="dashCharts"></div></section>
+    <section class="inventory-analytics" id="inventoryAnalytics" hidden><details class="ia-fold" open><summary><h2>Inventory Analytics</h2><span class="ia-sub">Active devices across all customers</span></summary><div class="charts dashwide" id="dashCharts"></div></details></section>
   </section>
 
   <section id="viewInv" style="display:flex;flex-direction:column;gap:20px" hidden>
@@ -2751,6 +2771,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     for(const i of list){ const val=i[field]; if(!val) continue; const d=new Date(val+"T00:00:00"); if(isNaN(d)) continue; const k=(d.getFullYear()-now.getFullYear())*12+d.getMonth()-now.getMonth(); if(k>=0&&k<12) cnt[k].push(i); }
     const max=Math.max(1,...cnt.map(c=>c.length)); const mi=cnt.findIndex(c=>c.length===max&&max>0);
     const total=cnt.reduce((a,c)=>a+c.length,0);
+    if(!total) return '<div class="card tl-empty"><h3>'+title+'</h3><div class="sub">0 devices</div><p class="tl-none">Nothing falls in the next 12 months.</p></div>';
     const fm=d=>d.toLocaleDateString("en-GB",{month:"short"})+" "+String(d.getFullYear()).slice(2);
     const bars=cnt.map((c,k)=>{ const ex=c.slice(0,6).map(i=>i.sn+(i.note?" ("+i.note+")":"")).join("\n")+(c.length>6?"\n+"+(c.length-6)+" lainnya":"");
       return '<div class="c'+(c.length?'':' z')+(field==="eosl"?' e':'')+'" data-tip="'+esc(fm(months[k])+": "+c.length+" devices"+(c.length?"\n"+ex:""))+'">'+(k===mi?'<span class="lab">'+c.length+'</span>':'')+'<b style="height:'+(c.length/max*100)+'%"></b></div>'; }).join("");
@@ -2758,11 +2779,14 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   }
   function expiring(list,multi){
     const H=90;
-    const rows=list.map(i=>({i,d:days(i.warranty)})).filter(x=>x.d!==null&&x.d<=H).sort((a,b)=>a.d-b.d);
+    const all=list.map(i=>({i,d:days(i.warranty)})).filter(x=>x.d!==null&&x.d<=H);
+    const up=all.filter(x=>x.d>=0).sort((a,b)=>a.d-b.d), gone=all.filter(x=>x.d<0).sort((a,b)=>b.d-a.d);
+    const rows=[...up,...gone];
+    const ago=d=>{const n=-d; return "expired "+(n>730?(Math.round(n/36.5)/10)+" yrs":n+" days")+" ago";};
     const body=rows.length?rows.slice(0,8).map(({i,d})=>{ const cls=d<=30?'bad':'warn'; const sub=(multi?i.customerName:i.location)||''; 
-      return '<li><div class="ex-l"><span class="ex-sn">'+esc(i.sn)+'</span><span class="ex-c">'+esc([i.type,i.brand].filter(Boolean).join(" \u00b7 "))+(sub?' \u2014 '+esc(sub):'')+'</span></div><span class="ex-d '+cls+'">'+rel(d)+'</span></li>'; }).join(""):'<li class="ex-none">No devices with warranty expiring within 90 days.</li>';
+      return '<li><div class="ex-l"><span class="ex-sn">'+esc(i.sn)+'</span><span class="ex-c">'+esc([i.type,i.brand].filter(Boolean).join(" \u00b7 "))+(sub?' \u2014 '+esc(sub):'')+'</span></div><span class="ex-d '+cls+'">'+(d<0?ago(d):rel(d))+'</span></li>'; }).join(""):'<li class="ex-none">No devices with warranty expiring within 90 days.</li>';
     const more=rows.length>8?'<div class="sub">+'+(rows.length-8)+' more devices</div>':'';
-    return '<div class="card exp-card"><h3>Expiring soon (warranty \u2264 90 days)</h3><div class="sub">'+rows.length+' devices</div><ul class="exlist">'+body+'</ul>'+more+'</div>';
+    return '<div class="card exp-card"><h3>Needs attention</h3><div class="sub">'+up.length+' expiring \u2264 90 days \u00b7 '+gone.length+' already expired</div><ul class="exlist">'+body+'</ul>'+more+'</div>';
   }
   function renderDashCharts(el,list,groupKey,groupTitle){
     el.innerHTML=donut(stats(list))
@@ -3403,7 +3427,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   $("signoutBtn").onclick=async()=>{ await fetch("/auth/logout?all=1",{method:"POST",credentials:"same-origin"}).catch(()=>{}); try{ google.accounts.id.disableAutoSelect(); }catch(_){} location.reload(); };
   // ================= PORTAL: Beranda, Layanan, Tim, Inventaris, Reports, Kontak =================
   // Dua tab utama: Inventaris Aset (login) dan Presales (Beranda, Layanan, Tim*, Reports*, Kontak; *login)
-  let PAGES={nav:{order:[],hidden:[],topOrder:[],topHidden:[]},pages:[]}, pagesLoaded=false, pagesLoading=false;
+  let PAGES={nav:{order:[],hidden:[],topOrder:[],topHidden:[],layout:{}},pages:[]}, pagesLoaded=false, pagesLoading=false;
   const SECT={builder:"psBuilder",p:"psCustom",alur:"psAlur",proposal:"psProposal",quotations:"psQuotations","customer-history":"psCustomerHistory",tim:"pgTim",struktur:"psOrg",skill:"psSkill","product-team":"psProductTeam",activity:"psActivity",customers:"psCustomers",requests:"psRequests","sales-team-monitor":"psSalesMonitor",sales:"psSales",resources:"psResources",vendor:"psVendor",sizing:"psSizing",kontak:"pgKontak"};
   let SITE={site:{},services:[],members:[],resources:[],sales:[],salesContacts:[],vendors:[],skills:[],org:[],proposals:[]}, siteFull=false, curPg="presales"; window.__members=function(){return SITE.members}; window.loadSiteForPicker=function(){ try{ if(!(SITE.members||[]).length) loadSite(); }catch(_){} }; window.__me=function(){return ME}; window.__people=function(){return {sales:SITE.sales||[],contacts:SITE.salesContacts||[]}};
   const SALES={q:"",showInactive:false};
@@ -3448,7 +3472,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     const tech=$("psTech"), list=$("techList"); if(tech) tech.hidden=active!=="vendor"||!list||!list.children.length;
     return active;
   }
-  let quoteData={rows:[],contacts:[]},selectedQuote="",selectedOwner="",quoteLoading=false,showQuoteTrash=false;
+  let orgTab="gm",ownCustomers=["PLN Indonesia Power"],presalesStats=new Map(),presalesStatsLoading=false,presalesStatsLoaded=false,presalesStatsMode="main",presalesRankMode="main",salesRankMap=new Map(),salesTotals=new Map(),salesRankAll=new Map(),quoteData={rows:[],contacts:[]},selectedQuote="",selectedOwner="",quoteLoading=false,showQuoteTrash=false;
   async function quoteFetch(options,path=""){const res=await fetch("/api/servicesQuotations"+path,options);const data=await res.json();if(!res.ok)throw Error(data.error||"Quotation request failed.");return data.result;}
   let quotaState=null,quotaLoad=0;
   const quotaYear=$("quotaYear"),quotaStart=Math.max(2027,new Date().getFullYear());
@@ -3506,7 +3530,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   };
   async function loadServiceQuotes(){
     if(quoteLoading)return;quoteLoading=true;$("quoteList").textContent="Loading quotations…";$("quoteUpload").hidden=true;
-    try{quoteData=await quoteFetch();quoteData.rows=quoteData.rows.map(r=>({...r,customer:r.customerDisplay||r.customer}));$("quoteUpload").hidden=!quoteData.canUpload;$("quoteTrash").hidden=!quoteData.canUpload;if(!quoteData.canUpload)showQuoteTrash=false;renderQuoteList();loadTeamQuota();setAnnualComparison(false);loadHistoricalServices();}
+    try{quoteData=await quoteFetch();quoteData.rows=quoteData.rows.map(r=>({...r,customer:r.customerDisplay||r.customer}));$("quoteUpload").hidden=!quoteData.canUpload;$("quoteTrash").hidden=!quoteData.canUpload;if(!quoteData.canUpload)showQuoteTrash=false;renderQuoteList();loadTeamQuota();setAnnualComparison(false);loadHistoricalServices();if(quoteData.canUpload)loadPresalesRankMode();}
     catch(e){$("quoteList").textContent=errMsg(e);$("quoteDetail").replaceChildren();}finally{quoteLoading=false;}
   }
   const quoteMoney=value=>value===null?"—":"Rp"+new Intl.NumberFormat("id-ID").format(value);
@@ -3514,6 +3538,12 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     const d=raw?JSON.parse(raw).delivery:null;
     if(!d)return '<p>Shared / Dedicated breakdown not provided.</p>';
     return '<div class="quote-delivery">'+[['Shared Services',d.shared],['Dedicated Services',d.dedicated]].map(([label,price])=>'<div class="quote-card"><strong>'+label+'</strong><span>'+quoteMoney(price)+'</span></div>').join("")+'</div>';
+  }
+  function renderWorkCards(raw){
+    let w=null; try{w=raw?JSON.parse(raw).work:null;}catch(_){}
+    if(!w||(!w.infra&&!w.integration))return '';
+    const card=(label,v)=>v?'<div class="quote-card"><strong>'+label+' \u00b7 Installation</strong><span>'+quoteMoney(v.installation)+'</span></div><div class="quote-card"><strong>'+label+' \u00b7 Maintenance</strong><span>'+quoteMoney(v.maintenance)+'</span></div>':'';
+    return '<div class="quote-delivery">'+card("TSS Infra",w.infra)+card("TSS Integration",w.integration)+'</div>';
   }
   const quoteOwners=["TSS Infrastructure","TSS Integration","TSS PMO","TSS SMO"];
   function quoteOwnerPrice(raw,owner){
@@ -3601,14 +3631,22 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     combined.hidden=showQuoteTrash||!quoteData.canUpload;
 
     const submitted=period.reduce((sum,row)=>sum+(row.budget?(JSON.parse(row.budget).total??0):0),0);
-    combined.innerHTML='<div class="quote-breakdown-grid"><div class="quote-card"><strong>Submitted quotation value</strong><span>'+quoteMoney(submitted)+'</span></div><div class="quote-card"><strong>Historical services sales</strong><span>'+(history?quoteMoney(history.total):'—')+'</span></div><div class="quote-card"><strong>Combined value</strong><span>'+quoteMoney(submitted+(history?.total??0))+'</span></div></div>'+(history?'<p>2026 historical ordering includes '+quoteMoney(history.funnelValue??0)+' in funnel. Combined value also includes submitted quotations.</p>':quarter?'<p>Historical sales are available at annual level only.</p>':'');
-    if(quoteData.canUpload)renderQuoteOwners(period,history);
-    else for(const id of ["quoteOwnerCards","quoteOwnerDetail"]){const panel=$(id);panel.hidden=true;panel.replaceChildren();}
+    combined.innerHTML='<div class="quote-breakdown-grid"><div class="quote-card"><strong>Submitted quotation value</strong><span>'+quoteMoney(submitted)+'</span></div><div class="quote-card"><strong>Historical services sales</strong><span>'+(history&&Number.isFinite(history.total)?quoteMoney(history.total):'—')+'</span></div><div class="quote-card"><strong>Combined value</strong><span>'+quoteMoney(submitted+(history?.total??0))+'</span></div></div>'+(history?'<p>2026 historical ordering includes '+quoteMoney(history.funnelValue??0)+' in funnel. Combined value also includes submitted quotations.</p>':quarter?'<p>Historical sales are available at annual level only.</p>':'');
+    renderQuoteOwners(period,quoteData.canUpload?history:null);
+    {let wc=$("quoteWorkCards"); if(!wc){wc=document.createElement("div");wc.id="quoteWorkCards";wc.className="quote-owner-cards";$("quoteOwnerCards").after(wc);}
+      const T={infra:{i:0,m:0},integration:{i:0,m:0}}; let n=0;
+      for(const r of period){let w=null;try{w=r.budget?JSON.parse(r.budget).work:null;}catch(_){} if(!w||(!w.infra&&!w.integration))continue; n++; for(const k of ["infra","integration"]){const v=w[k]; if(v&&Number.isFinite(v.installation)&&Number.isFinite(v.maintenance)){T[k].i+=v.installation;T[k].m+=v.maintenance;}}}
+      wc.hidden=showQuoteTrash||!period.length;
+      const note=n?n+" of "+period.length+" quotations itemized":"Not itemized (applies from 2027 quotations)";
+      const card=(l,k)=>'<div class="quote-card"><strong>'+l+'</strong><span>'+(n?quoteMoney(T.infra[k]+T.integration[k]):"\u2014")+'</span><small>'+(n?'Infra '+quoteMoney(T.infra[k])+' \u00b7 Integration '+quoteMoney(T.integration[k])+' \u00b7 ':'')+note+'</small></div>';
+      wc.classList.toggle("qw-empty",!n); wc.innerHTML=wc.hidden?"":n?card("Installation","i")+card("Maintenance","m"):'<p class="qw-note">Installation &amp; Maintenance: not itemized yet (applies from 2027 quotations)</p>';}
     renderQuoteSales(showQuoteTrash?[]:period,history);
     const rows=period.filter(r=>[r.number,r.customer,r.project,...r.picNames].join(" ").toLowerCase().includes(term));
+    quoteExportRows=rows.map(r=>{let total=null;try{total=r.budget?JSON.parse(r.budget).total??null:null;}catch(_){}let wk=null;try{wk=r.budget?JSON.parse(r.budget).work:null;}catch(_){}return[r.number,r.customer,r.project,String(r.submitted||"").slice(0,10),String(r.validUntil||"").slice(0,10),r.salesPic||"",(r.picNames||[]).join(", "),total,wk?.infra?wk.infra.installation:null,wk?.infra?wk.infra.maintenance:null,wk?.integration?wk.integration.installation:null,wk?.integration?wk.integration.maintenance:null];});
+    $("quoteExport").hidden=!quoteData.canUpload;
     let selected=rows.find(r=>r.number===selectedQuote)||rows[0];selectedQuote=selected?.number||"";
     $("quoteList").innerHTML=rows.length?rows.map(r=>'<button type="button" class="quote-card" data-quote="'+esc(r.number)+'" aria-pressed="'+(r===selected)+'"><strong>'+esc(r.customer)+'</strong><span>'+esc(r.project)+'</span><small>'+esc(r.number)+'</small></button>').join(""):'<p>No submitted quotations found.</p>';
-    $("quoteDetail").innerHTML=selected?'<h2>'+(quoteData.canUpload&&selected.customerId?quoteCustomerButton(selected.customerId,selected.customer):esc(selected.customer))+'</h2><p>'+esc(selected.project)+'</p><p>Sales PIC: '+esc(selected.salesPic||'Not assigned')+'</p><p>Presales '+esc(selected.picNames.join(", "))+'</p>'+(!showQuoteTrash&&quoteData.canUpload&&selected.budget?'<p><strong>Grand Total Final:</strong> '+quoteMoney(JSON.parse(selected.budget).total)+'</p>':'')+(showQuoteTrash?'':(quoteData.canUpload?'':renderAssignedQuotePrices(selected.budget))+renderDeliveryCards(selected.budget))+(showQuoteTrash?'':'<a class="btn primary" target="_blank" rel="noopener" href="/api/servicesQuotations/'+esc(selected.id)+'.pdf">Open PDF</a>')+(!showQuoteTrash&&quoteData.canUpload?' <button type="button" data-quote-action="replace" data-id="'+esc(selected.id)+'">Replace PDF</button> <button type="button" data-quote-action="assign" data-id="'+esc(selected.id)+'">Assign Presales</button> <button type="button" data-quote-action="price" data-id="'+esc(selected.id)+'">Edit Price</button>'+(selected.salesOptions?.length?' <button type="button" data-quote-action="sales" data-id="'+esc(selected.id)+'">Assign Sales PIC</button>':""):"")+(!showQuoteTrash&&quoteData.canUpload&&selected.customerId?' <a class="btn" href="#/presales/customer-history?customer='+encodeURIComponent(selected.customerId)+'">Customer History</a>':"")+'<details><summary>'+ (showQuoteTrash?'Deleted versions':'PDF versions')+'</summary>'+versions.get(selected.number).map((r,i)=>showQuoteTrash?'<p>'+esc(r.submitted)+' · <button type="button" data-quote-action="restore" data-id="'+esc(r.id)+'">Restore</button></p>':'<p>'+(i===0?'Latest PDF':'Previous PDF')+' · '+esc(r.submitted)+' · <a target="_blank" rel="noopener" href="/api/servicesQuotations/'+esc(r.id)+'.pdf">Open PDF</a> · <a href="/api/servicesQuotations/'+esc(r.id)+'.pdf?download">Download</a>'+(quoteData.canUpload?' · <button type="button" class="del" data-quote-action="delete" data-id="'+esc(r.id)+'">Delete</button>':'')+'</p>').join("")+'</details>':"";
+    $("quoteDetail").innerHTML=selected?'<h2>'+(quoteData.canUpload&&selected.customerId?quoteCustomerButton(selected.customerId,selected.customer):esc(selected.customer))+'</h2><p>'+esc(selected.project)+'</p><p>Sales PIC: '+esc(selected.salesPic||'Not assigned')+'</p><p class="q-presales">Presales '+(selected.picNames.length&&quoteData.canUpload?selected.picNames.map((n,i)=>'<button type="button" class="q-pchip" data-presales-profile="'+esc(n)+'" title="Open presales profile">'+esc(n)+(i===0?' <small>Main PIC</small>':'')+'</button>').join(" "):esc(selected.picNames.join(", ")))+'</p>'+(!showQuoteTrash&&quoteData.canUpload&&selected.budget?'<p><strong>Grand Total Final:</strong> '+quoteMoney(JSON.parse(selected.budget).total)+'</p>':'')+(showQuoteTrash?'':(quoteData.canUpload?'':renderAssignedQuotePrices(selected.budget))+renderDeliveryCards(selected.budget)+renderWorkCards(selected.budget))+(showQuoteTrash?'':'<a class="btn primary" target="_blank" rel="noopener" href="/api/servicesQuotations/'+esc(selected.id)+'.pdf">Open PDF</a>')+(!showQuoteTrash&&quoteData.canUpload?' <button type="button" data-quote-action="replace" data-id="'+esc(selected.id)+'">Replace PDF</button> <button type="button" data-quote-action="assign" data-id="'+esc(selected.id)+'">Assign Presales</button> <button type="button" data-quote-action="price" data-id="'+esc(selected.id)+'">Edit Price</button>'+(selected.salesOptions?.length?' <button type="button" data-quote-action="sales" data-id="'+esc(selected.id)+'">Assign Sales PIC</button>':""):"")+(!showQuoteTrash&&quoteData.canUpload&&selected.customerId?' <a class="btn" href="#/presales/customer-history?customer='+encodeURIComponent(selected.customerId)+'">Customer History</a>':"")+'<details><summary>'+ (showQuoteTrash?'Deleted versions':'PDF versions')+'</summary>'+versions.get(selected.number).map((r,i)=>showQuoteTrash?'<p>'+esc(r.submitted)+' · <button type="button" data-quote-action="restore" data-id="'+esc(r.id)+'">Restore</button></p>':'<p>'+(i===0?'Latest PDF':'Previous PDF')+' · '+esc(r.submitted)+' · <a target="_blank" rel="noopener" href="/api/servicesQuotations/'+esc(r.id)+'.pdf">Open PDF</a> · <a href="/api/servicesQuotations/'+esc(r.id)+'.pdf?download">Download</a>'+(quoteData.canUpload?' · <button type="button" class="del" data-quote-action="delete" data-id="'+esc(r.id)+'">Delete</button>':'')+'</p>').join("")+'</details>':"";
   }
   $("quoteTrash").onclick=()=>{showQuoteTrash=!showQuoteTrash;$("quoteTrash").setAttribute("aria-pressed",String(showQuoteTrash));$("quoteTrash").textContent=showQuoteTrash?"Back to quotations":"Trash";renderQuoteList();};
   $("quoteDetail").onclick=async e=>{
@@ -3683,6 +3721,34 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     }finally{await task.destroy();}
   }
   let historicalServices=null;
+  async function loadPresalesRankMode(){
+    try{const r=await fetch("/api/presalesRankMode",{cache:"no-store"}),d=await r.json(); if(r.ok&&d.result&&d.result.mode){presalesRankMode=d.result.mode;ownCustomers=d.result.ownCustomers||[];renderQuoteList();}}catch(_){}
+  }
+  document.addEventListener("change",async e=>{
+    const sel=e.target.closest&&e.target.closest("[data-prank-mode]"); if(!sel)return;
+    const prev=presalesRankMode; sel.disabled=true;
+    try{
+      const r=await fetch("/api/presalesRankMode",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({mode:sel.value})}), d=await r.json();
+      if(!r.ok)throw Error(d.error||"Could not save the rule.");
+      presalesRankMode=d.result.mode; toast("Presales ranking rule saved");
+    }catch(err){presalesRankMode=prev;toast(errMsg(err));}
+    renderQuoteList();
+  });
+  document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-org-tab]"); if(t&&t.dataset.orgTab!==orgTab){orgTab=t.dataset.orgTab;renderQuoteList();}});
+  document.addEventListener("toggle",e=>{const d=e.target; if(d&&d.classList&&d.classList.contains("org-sub")&&d.open){d.parentElement.querySelectorAll("details.org-sub[open]").forEach(o=>{if(o!==d)o.open=false;});}},true);
+  async function saveOwnCustomers(list){
+    const prev=ownCustomers;
+    try{
+      const r=await fetch("/api/presalesRankMode",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({ownCustomers:list})}), d=await r.json();
+      if(!r.ok)throw Error(d.error||"Could not save.");
+      ownCustomers=d.result.ownCustomers||[]; presalesStatsLoaded=false; toast("Manager-owned customers saved");
+    }catch(err){ownCustomers=prev;toast(errMsg(err));}
+    renderQuoteList();
+  }
+  document.addEventListener("click",e=>{
+    const del=e.target.closest&&e.target.closest("[data-own-del]"); if(del){saveOwnCustomers(ownCustomers.filter(c=>c!==del.dataset.ownDel));return;}
+    const add=e.target.closest&&e.target.closest("[data-own-add]"); if(add){const inp=add.parentElement.querySelector("[data-own-input]"),v=(inp.value||"").trim(); if(v&&!ownCustomers.includes(v))saveOwnCustomers([...ownCustomers,v]);}
+  });
   async function loadHistoricalServices(){
     if(!quoteData.canUpload){historicalServices=null;return;}
     try{
@@ -3703,8 +3769,43 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     }
     $("quoteUpload").hidden=shown||!quoteData.canUpload;
     $("quoteTrash").hidden=shown||!quoteData.canUpload;
+    annualShown=shown;$("quoteExport").hidden=!quoteData.canUpload;
     if(shown)renderAnnualComparison();
   }
+
+  // ---- Export ke Excel (.xlsx) tanpa library: zip tanpa kompresi + XML minimal ----
+  window.xlsxSave=function(fileName,sheetName,header,rows){
+    const enc=new TextEncoder(), esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"");
+    const col=i=>{let s="";for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+    const cell=(v,r,c,head)=>{const ref=col(c)+(r+1),st=head?' s="1"':"";if(typeof v==="number"&&Number.isFinite(v))return'<c r="'+ref+'"'+st+'><v>'+v+'</v></c>';if(v==null||v==="")return'<c r="'+ref+'"'+st+'/>';return'<c r="'+ref+'"'+st+' t="inlineStr"><is><t xml:space="preserve">'+esc2(v)+'</t></is></c>';};
+    const all=[header,...rows];
+    const widths=header.map((_,c)=>Math.min(60,Math.max(10,...all.map(r=>String(r[c]??"").length+2))));
+    const sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+all.map((r,i)=>'<row r="'+(i+1)+'">'+r.map((v,c)=>cell(v,i,c,i===0)).join("")+'</row>').join("")+'</sheetData></worksheet>';
+    const files={
+      "[Content_Types].xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+      "_rels/.rels":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+      "xl/workbook.xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+esc2(sheetName).slice(0,31)+'" sheetId="1" r:id="rId1"/></sheets></workbook>',
+      "xl/_rels/workbook.xml.rels":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>',
+      "xl/styles.xml":'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>',
+      "xl/worksheets/sheet1.xml":sheet};
+    const crcT=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0;});
+    const crc=b=>{let c=0xFFFFFFFF;for(const x of b)c=crcT[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;};
+    const parts=[],central=[];let off=0;
+    const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+    for(const [name,text] of Object.entries(files)){
+      const nm=enc.encode(name),data=enc.encode(text),c=crc(data);
+      const local=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...nm]);
+      parts.push(local,data);
+      central.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off),...nm]));
+      off+=local.length+data.length;
+    }
+    const cdSize=central.reduce((a,b)=>a+b.length,0);
+    parts.push(...central,new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(central.length),...u16(central.length),...u32(cdSize),...u32(off),...u16(0)]));
+    const blob=new Blob(parts,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download=fileName;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);
+  };
+  const exportStamp=()=>new Date().toISOString().slice(0,10);
+  let annualShown=false, quoteExportRows=[], annualExport=null;
   function renderAnnualComparison(){
     const result=$("annualCompareResult");
     if(!quoteData.canUpload){result.replaceChildren();return;}
@@ -3731,16 +3832,34 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       ["TSS Integration",base?.integration,base?.integrationItems,compare?.integration,compare?.integrationItems],
       ["TSS Infrastructure",base?.infrastructure,base?.infrastructureItems,compare?.infrastructure,compare?.infrastructureItems]
     ];
+    annualExport={base:baseYear,compare:compareYear,rows:entries.map(([n,l,li,r,ri])=>[n,l??null,li??null,r??null,ri??null]).concat([["Total ordering",from,base?base.integrationItems+base.infrastructureItems:null,to,compare?compare.integrationItems+compare.infrastructureItems:null]])};
     const max=Math.max(1,...entries.flatMap(([,left,,right])=>[left??0,right??0]));
     const bar=(year,value,type)=>'<div class="annual-bar-row"><span>'+year+'</span><div class="annual-track" aria-hidden="true"><i class="'+type+'" style="width:'+((value??0)/max*100)+'%"></i></div><strong>'+money(value)+'</strong></div>';
-    const summaries=[["Ordering "+baseYear,money(from),""],["Ordering "+compareYear,money(to),""],["Change in ordering",signed(delta),trend(delta)],["Year-over-year growth",percent(growth(from,to)),trend(delta)]];
+    const nowYear=new Date().getFullYear(), partial=hasBoth&&Number(compareYear)===nowYear&&Number(baseYear)<nowYear;
+    const summaries=[["Ordering "+baseYear,money(from),""],["Ordering "+compareYear+(partial?" (year to date)":""),money(to),""],["Change in ordering",signed(delta),trend(delta)],[partial?"Growth vs full-year "+baseYear:"Year-over-year growth",percent(growth(from,to)),trend(delta)]];
     const line=([name,left,leftItems,right,rightItems])=>'<tr><th scope="row">'+name+'</th><td data-label="'+baseYear+'"><strong>'+money(left)+'</strong><small>'+(leftItems==null?"—":leftItems+" items")+'</small></td><td data-label="'+compareYear+'"><strong>'+money(right)+'</strong><small>'+(rightItems==null?"—":rightItems+" items")+'</small></td><td data-label="Change" class="'+trend(hasBoth?right-left:null)+'"><strong>'+signed(hasBoth?right-left:null)+'</strong><small>'+percent(growth(left,right))+'</small></td></tr>';
     result.innerHTML='<div class="annual-summary">'+summaries.map(([title,value,state])=>'<article class="annual-stat"><span>'+title+'</span><strong class="'+state+'">'+value+'</strong></article>').join("")+'</div>'
       +'<section class="annual-panel"><h3>Ordering by service category</h3>'+entries.map(([name,left,,right])=>'<div class="annual-series"><h4>'+name+'</h4>'+bar(baseYear,left,"annual-base")+bar(compareYear,right,"annual-current")+'</div>').join("")+'</section>'
       +'<section class="annual-panel"><h3>Category breakdown</h3><table class="annual-ordering-table"><thead><tr><th scope="col">Service category</th><th scope="col">'+baseYear+'</th><th scope="col">'+compareYear+'</th><th scope="col">Change</th></tr></thead><tbody>'
       +entries.map(line).join("")+line(["Total ordering",from,base?base.integrationItems+base.infrastructureItems:null,to,compare?compare.integrationItems+compare.infrastructureItems:null])
-      +'</tbody></table></section>'+(hasBoth?"":"<p>Ordering data has not been added for one of the selected years.</p>");
+      +'</tbody></table></section>'+annualTrendHtml(compareYear)+(hasBoth?"":"<p>Ordering data has not been added for one of the selected years.</p>")+(partial?'<p class="annual-note">'+compareYear+" is still in progress (year to date), while "+baseYear+" is a full year. The change and growth above are not like-for-like and understate the final result until "+compareYear+" closes.</p>":"");
   }
+
+  function annualTrendHtml(year){
+    const mon=new Map();
+    for(const r of Map.groupBy(quoteData.rows.filter(x=>!x.archived),x=>x.number).values()){
+      const q=r[0];if(String(q.submitted||"").slice(0,4)!==String(year))continue;
+      let t=0;try{t=q.budget?JSON.parse(q.budget).total??0:0;}catch(_){}
+      const m=String(q.submitted).slice(0,7),v=mon.get(m)||{n:0,t:0};v.n++;v.t+=t;mon.set(m,v);
+    }
+    if(!mon.size)return'<section class="annual-panel"><h3>Monthly trend of submitted quotations · '+year+'</h3><p>No submitted quotations recorded in the app for '+year+'.</p></section>';
+    const list=[...mon].sort(),max=Math.max(1,...list.map(([,v])=>v.t));
+    return'<section class="annual-panel"><h3>Monthly trend of submitted quotations · '+year+'</h3>'+list.map(([m,v])=>'<div class="annual-bar-row"><span>'+m.slice(5)+'</span><div class="annual-track" aria-hidden="true"><i class="annual-current" style="width:'+(v.t/max*100)+'%"></i></div><strong>Rp'+v.t.toLocaleString("id-ID")+' · '+v.n+' quotation'+(v.n>1?"s":"")+'</strong></div>').join("")+'<p class="cm-mut">Based on quotations submitted through this app (not the historical ordering above).</p></section>';
+  }
+  $("quoteExport").onclick=()=>{
+    if(annualShown&&annualExport){xlsxSave("annual-comparison-"+annualExport.base+"-vs-"+annualExport.compare+".xlsx","Annual comparison",["Service category",annualExport.base+" ordering",annualExport.base+" items",annualExport.compare+" ordering",annualExport.compare+" items"],annualExport.rows);return;}
+    xlsxSave("services-quotations-"+exportStamp()+".xlsx","Quotations",["Quotation number","Customer","Project","Submitted","Valid until","Sales PIC","Presales","Total (Rp)","Infra Installation (Rp)","Infra Maintenance (Rp)","Integration Installation (Rp)","Integration Maintenance (Rp)"],quoteExportRows);
+  };
   $("quoteViewList").onclick=()=>setAnnualComparison(false);
   $("quoteViewAnnual").onclick=()=>setAnnualComparison(true);
   $("annualCompareBase").onchange=$("annualCompareYear").onchange=renderAnnualComparison;
@@ -3778,6 +3897,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     if(host.hidden){host.replaceChildren();return;}
     const amount=r=>r.budget?JSON.parse(r.budget).total:null;
     const key=quoteDirectoryKey;
+    let salesRankedList=[];
     const make=(bySales,historical)=>{
       const groups=new Map();
       for(const r of rows){
@@ -3800,6 +3920,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
         const submitted=quoted.length?quoted.reduce((sum,value)=>sum+value,0):null;
         return {...group,submitted,total:group.historical+(submitted??0)};
       }).sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+      if(bySales)salesRankedList=ranked;
       const hrefFor=group=>{
         if(bySales)return "#/presales/sales?search="+encodeURIComponent(group.name);
         const id=group.list.find(row=>row.customerId)?.customerId||quoteCustomerMatch(quoteData.customers||[],group.name)?.id;
@@ -3809,15 +3930,83 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
         const href=hrefFor(group);
         return href?'<a class="'+css+'" href="'+href+'">'+content+'</a>':'<span class="'+css+'">'+content+'</span>';
       };
+      const grand=ranked.reduce((sum,group)=>sum+group.total,0), hasHist=ranked.some(group=>group.historical>0);
       const chart=ranked.filter(group=>group.total>0).slice(0,5).map((group,index)=>{
-        const content='<span class="quote-rank-number" aria-hidden="true">'+(index+1)+'</span><span class="quote-rank-name">'+esc(group.name)+'</span><strong>'+quoteMoney(group.total)+'</strong><span class="quote-rank-track" aria-hidden="true"><i style="width:'+(100*group.total/ranked[0].total)+'%"></i></span>';
+        const share=grand>0?Math.round(group.total/grand*100):0;
+        const content='<span class="quote-rank-number'+(index<3?' qr-m'+(index+1):'')+'" aria-hidden="true">'+(index+1)+'</span><span class="quote-rank-name">'+esc(group.name)+' <small class="quote-rank-share" title="Share of all ranked value">'+(share<1&&group.total>0?"<1":share)+'%</small></span><strong>'+quoteMoney(group.total)+'</strong><span class="quote-rank-track" aria-hidden="true"><i style="width:'+(100*group.total/ranked[0].total)+'%"></i></span>';
         return '<li>'+linked(group,content,"quote-ranked-item")+'</li>';
       }).join("");
       const full=ranked.map((group,index)=>'<tr><td>'+(index+1)+'</td><th scope="row">'+linked(group,esc(group.name),"quote-rank-link")+'</th><td>'+quoteMoney(group.historical||null)+'</td><td>'+quoteMoney(group.submitted)+'</td><td><strong>'+quoteMoney(group.historical||group.submitted!==null?group.total:null)+'</strong></td></tr>').join("");
-      return '<section class="quote-breakdown quote-ranking"><h3>'+title+' <small>Top 5</small></h3>'+(chart?'<ol class="quote-ranked-list">'+chart+'</ol>':'<p>No priced services for this period.</p>')+
+      return '<section class="quote-breakdown quote-ranking"><h3>'+title+' <small>Top 5</small></h3><p class="quote-rank-source">'+(hasHist?'Historical + submitted value':'Submitted value')+' · % = share of all ranked '+(bySales?'sales':'customers')+'</p>'+(chart?'<ol class="quote-ranked-list">'+chart+'</ol>':'<p>No priced services for this period.</p>')+
         (full?'<details class="quote-ranked-details"><summary>View all '+(bySales?'Sales':'Customers')+' ('+ranked.length+')</summary><div class="quote-ranked-table"><table aria-label="'+title+' full ranking"><thead><tr><th scope="col">Rank</th><th scope="col">'+(bySales?'Sales':'Customer')+'</th><th scope="col">Historical sales</th><th scope="col">Submitted value</th><th scope="col">Combined value</th></tr></thead><tbody>'+full+'</tbody></table></div></details>':'')+'</section>';
     };
-    host.innerHTML=make(true,history?.sales)+make(false,history?.customers);
+    const presalesSection=()=>{
+      const mode=presalesRankMode, groups=new Map(); let ocN=0,ocV=0;
+      const mgrN=mgrMemberName(), addMgr=(q,v,h)=>{ if(!mgrN)return; if(!groups.has(mgrN))groups.set(mgrN,{name:mgrN,count:0,total:0,hist:0}); const g=groups.get(mgrN); g.count+=q; g.total+=v; g.hist=(g.hist||0)+h; };
+      for(const a of (history&&history.accounts)||[]){ if(isOwnCustomer({customer:a.name})){const hv=Number(a.total)||0; ocV+=hv; addMgr(0,hv,hv);} }
+      for(const r of rows){
+        if(isOwnCustomer(r)){ocN++;const vv=amount(r);if(Number.isFinite(vv))ocV+=vv; addMgr(1,Number.isFinite(vv)?vv:0,0);continue;}
+        const names=(r.picNames||[]).filter(Boolean); if(!names.length)continue;
+        const v=amount(r), targets=mode==="main"?[names[0]]:names;
+        for(const n of targets){
+          if(!groups.has(n))groups.set(n,{name:n,count:0,total:0});
+          const g=groups.get(n); g.count++;
+          if(Number.isFinite(v))g.total+=mode==="split"?v/names.length:v;
+        }
+      }
+      const ranked=[...groups.values()].sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+      const grand=ranked.reduce((t,g)=>t+g.total,0);
+      const list=ranked.filter(g=>g.total>0).slice(0,5).map((g,i)=>{
+        const share=grand>0?Math.round(g.total/grand*100):0;
+        return '<li><span class="quote-ranked-item"><span class="quote-rank-number'+(i<3?' qr-m'+(i+1):'')+'" aria-hidden="true">'+(i+1)+'</span><span class="quote-rank-name">'+esc(g.name)+' <small class="quote-rank-share">'+(share<1?"<1":share)+'%</small> <small class="quote-rank-share">'+(g.count?g.count+' quotation'+(g.count>1?'s':''):'')+(g.hist?(g.count?' + ':'')+'historical':'')+'</small></span><strong>'+quoteMoney(g.total)+'</strong><span class="quote-rank-track" aria-hidden="true"><i style="width:'+(100*g.total/ranked[0].total)+'%"></i></span></span></li>';
+      }).join("");
+      const note={main:"Main PIC only (first presales tagged)",all:"Full value to every tagged presales (not additive)",split:"Value split equally among tagged presales"}[mode];
+      const full=ranked.map((g,i)=>'<tr><td>'+(i+1)+'</td><th scope="row">'+esc(g.name)+'</th><td>'+g.count+'</td><td><strong>'+quoteMoney(g.total||null)+'</strong></td></tr>').join("");
+      return '<section class="quote-breakdown quote-ranking" id="presalesRanking"><h3>Services by Presales <small>Top 5</small></h3><p class="quote-rank-source">Submitted quotations (historical only for manager-owned customers) · '+note+'</p>'
+        +(quoteData.canUpload?'<label class="quote-rank-source">Counting rule <select data-prank-mode aria-label="Presales ranking rule"><option value="main"'+(mode==="main"?" selected":"")+'>Main PIC only</option><option value="all"'+(mode==="all"?" selected":"")+'>All tagged presales</option><option value="split"'+(mode==="split"?" selected":"")+'>Split equally</option></select></label>':'')
+        +(list?'<ol class="quote-ranked-list">'+list+'</ol>':'<p>No priced services tagged to presales for this period.</p>')
+        +((ocN||ocV)?'<p class="quote-rank-source pmgr-oc"><b>Manager-owned customers:</b> '+quoteMoney(ocV||null)+(ocN?' \u00b7 '+ocN+' submitted quotation'+(ocN>1?'s':''):'')+' (incl. historical; counted to you, kept out of other presales)</p>':'')
+        +(quoteData.canUpload?'<div class="own-cust"><span class="quote-rank-source">Manager-owned customers (quoted by you: counted to you, kept out of other presales)</span><div class="own-chips">'+ownCustomers.map(c=>'<span class="own-chip">'+esc(c)+'<button type="button" data-own-del="'+esc(c)+'" aria-label="Remove '+esc(c)+'">&times;</button></span>').join("")+'</div><div class="own-add"><input list="ownCustList" data-own-input placeholder="Add customer\u2026" aria-label="Add manager-owned customer"><datalist id="ownCustList">'+[...new Set((quoteData.rows||[]).map(r=>r.customerDisplay||r.customer).filter(Boolean))].sort().map(c=>'<option value="'+esc(c)+'">').join("")+'</datalist><button type="button" class="btn" data-own-add>Add</button></div></div>':'')
+        +(full?'<details class="quote-ranked-details"><summary>View all Presales ('+ranked.length+')</summary><div class="quote-ranked-table"><table aria-label="Services by Presales full ranking"><thead><tr><th scope="col">Rank</th><th scope="col">Presales</th><th scope="col">Quotations</th><th scope="col">Submitted value</th></tr></thead><tbody>'+full+'</tbody></table></div></details>':'')+'</section>';
+    };
+    const custFor=(name,total)=>{
+      const k=salesRankingKey(name), m=new Map();
+      const add=(c,v)=>{if(!c||!(v>0))return; m.set(c,(m.get(c)||0)+v);};
+      for(const r of rows){ if(!r.salesPic||salesRankingKey(salesInfo(r.salesPic)?.name||r.salesPic)!==k)continue; let v=null;try{v=r.budget?JSON.parse(r.budget).total:null;}catch(_){} add(r.customerDisplay||r.customer,v); }
+      for(const a of (history&&history.accounts)||[]){ const sl=(a.sales||[]); if(!sl.some(n=>salesRankingKey(salesInfo(n)?.name||n)===k))continue; add(a.name,(Number(a.total)||0)/Math.max(1,sl.length)); }
+      const list=[...m].map(([n,v])=>({n,v})).sort((a,b)=>b.v-a.v), sum=list.reduce((t,x)=>t+x.v,0);
+      if(total-sum>1)list.push({n:"Other / not itemized",v:total-sum,other:true});
+      return list;
+    };
+    const mgrInfo=name=>{
+      const nk=n=>quoteDirectoryKey(n).replace("eveline","evelin"), k=nk(name); if(k.length<6)return null;
+      const x=(SITE.sales||[]).find(z=>{const m=nk(z.mgr||""); return m.length>=6&&(m===k||m.startsWith(k)||k.startsWith(m));});
+      return x?{team:x.team,gm:x.gm,gmName:x.gmName,mgr:name}:null;
+    };
+    const orgSection=()=>{
+      const kind=orgTab, groups=new Map();
+      for(const g of salesRankedList){
+        if(!(g.total>0))continue;
+        const info=salesInfo(g.name)||mgrInfo(g.name)||{}, label=kind==="gm"?(info.gm||"No division assigned"):kind==="team"?(info.team||"No team assigned"):(info.mgr||"No manager assigned");
+        if(!groups.has(label))groups.set(label,{name:label,total:0,members:[],teams:new Set(),gms:new Set()});
+        const o=groups.get(label); o.total+=g.total; o.members.push({name:g.name,total:g.total,team:info.team||""}); if(info.team)o.teams.add(info.team); if(info.gmName)o.gms.add(info.gmName);
+      }
+      const ranked=[...groups.values()].sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+      const grand=ranked.reduce((t,g)=>t+g.total,0);
+      const tabs=[["gm","Division (GM)"],["team","Team"],["mgr","Manager"]].map(t=>'<button type="button" role="tab" class="org-tab'+(t[0]===kind?' on':'')+'" aria-selected="'+(t[0]===kind)+'" data-org-tab="'+t[0]+'">'+t[1]+'</button>').join("");
+      const rowsHtml=ranked.map((g,i)=>{
+        const share=grand>0?Math.round(g.total/grand*100):0;
+        const meta=[g.gms.size?"GM "+[...g.gms].join(", "):"",kind==="mgr"&&g.teams.size?[...g.teams].join(", "):"",g.members.length+" sales"].filter(Boolean).map(esc).join(" \u00b7 ");
+        const mem=g.members.sort((a,b)=>b.total-a.total).map(m=>{
+          const cs=custFor(m.name,m.total), main=cs.filter(x=>!x.other), top=main.slice(0,3), rest=main.slice(3).concat(cs.filter(x=>x.other)), line=x=>'<div class="org-c"><span>'+esc(x.n)+'</span><strong>'+quoteMoney(x.v)+'</strong></div>';
+          return '<details class="org-sub"><summary class="org-m"><b>'+esc(m.name)+'</b>'+(m.team&&kind!=="team"?'<small>'+esc(m.team)+'</small>':'<small></small>')+'<span>'+(g.total>0?Math.round(m.total/g.total*100):0)+'%</span><strong>'+quoteMoney(m.total)+'</strong></summary><div class="org-cust">'+(cs.length?top.map(line).join("")+(rest.length?'<details class="org-more"><summary>+'+rest.length+' more</summary>'+rest.map(line).join("")+'</details>':''):'<div class="org-c"><span>No customer detail</span></div>')+'<a class="org-open" href="#/presales/sales?search='+encodeURIComponent(m.name)+'">Open in Sales Directory \u2192</a></div></details>';
+        }).join("");
+        return '<details class="org-row"><summary><span class="quote-rank-number'+(i<3?' qr-m'+(i+1):'')+'" aria-hidden="true">'+(i+1)+'</span><span class="org-name">'+esc(g.name)+' <small>'+(share<1?"<1":share)+'%</small></span><strong>'+quoteMoney(g.total)+'</strong><span class="quote-rank-track" aria-hidden="true"><i style="width:'+(100*g.total/ranked[0].total)+'%"></i></span></summary><div class="org-detail"><p>'+meta+'</p>'+mem+'</div></details>';
+      }).join("");
+      return '<section class="quote-breakdown quote-ranking" id="orgBreakdown"><h3>Services by Organization <small>'+ranked.length+'</small></h3><div class="org-tabs" role="tablist" aria-label="Group services by">'+tabs+'</div><p class="quote-rank-source">Click a row for its Sales, then a Sales for its customers \u00b7 historical + submitted</p>'+(rowsHtml?'<div class="org-list">'+rowsHtml+'</div>':'<p>No priced services for this period.</p>')+'<p class="quote-rank-source"><b>Total:</b> '+quoteMoney(grand||null)+'</p></section>';
+    };
+    const salesHtml=make(true,history?.sales), presHtml=presalesSection(), custHtml=make(false,history?.customers);
+    host.innerHTML=salesHtml+orgSection()+presHtml+custHtml;
   }
   function openSalesAssignment(row){
     if(!quoteData.canUpload||$("quoteSalesDialog"))return;
@@ -3835,7 +4024,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     const dlg=document.createElement("dialog");dlg.id="quotePriceDialog";dlg.className="cfg-dlg";dlg.setAttribute("aria-labelledby","quotePriceTitle");
     const priceDigits=new Intl.NumberFormat("id-ID");
     const field=(name,label,value,required=false)=>'<label>'+esc(label)+' <input name="'+name+'" inputmode="numeric" value="'+esc(value==null?"":priceDigits.format(value))+'"'+(required?' required':'')+'></label>';
-    dlg.innerHTML='<form class="sales-followup-form"><h2 id="quotePriceTitle">Edit quotation price</h2><p>'+esc(row.number)+' · '+esc(row.customer)+'</p>'+field("total","Grand Total Final (Rp)",saved.total,true)+field("shared","Shared Services (Rp)",saved.delivery?.shared)+field("dedicated","Dedicated Services (Rp)",saved.delivery?.dedicated)+'<div class="cfg-act"><button type="button" data-balance="shared">Calculate Shared</button><button type="button" data-balance="dedicated">Calculate Dedicated</button></div><output aria-live="polite"></output>'+(owners.length?'<fieldset><legend>Final price by Service Owner</legend>'+owners.map(([name,value],i)=>field("owner"+i,name,value)).join("")+'</fieldset>':'')+'<p role="alert"></p><div class="cfg-act"><button type="button" data-close>Close</button><button type="submit" class="primary">Save price</button></div></form>';
+    dlg.innerHTML='<form class="sales-followup-form"><h2 id="quotePriceTitle">Edit quotation price</h2><p>'+esc(row.number)+' · '+esc(row.customer)+'</p>'+field("total","Grand Total Final (Rp)",saved.total,true)+field("shared","Shared Services (Rp)",saved.delivery?.shared)+field("dedicated","Dedicated Services (Rp)",saved.delivery?.dedicated)+'<div class="cfg-act"><button type="button" data-balance="shared">Calculate Shared</button><button type="button" data-balance="dedicated">Calculate Dedicated</button></div><output aria-live="polite"></output>'+'<fieldset><legend>TSS Infrastructure \u00b7 Installation / Maintenance</legend>'+field("w-infra-installation","Installation (Rp)",saved.work?.infra?.installation)+field("w-infra-maintenance","Maintenance (Rp)",saved.work?.infra?.maintenance)+'<output data-wo="infra" aria-live="polite"></output></fieldset><fieldset><legend>TSS Integration \u00b7 Installation / Maintenance</legend>'+field("w-integration-installation","Installation (Rp)",saved.work?.integration?.installation)+field("w-integration-maintenance","Maintenance (Rp)",saved.work?.integration?.maintenance)+'<output data-wo="integration" aria-live="polite"></output></fieldset><p class="pstat-note">PMO and SMO stand alone and are not split into Installation / Maintenance.</p>'+(owners.length?'<fieldset><legend>Final price by Service Owner</legend>'+owners.map(([name,value],i)=>field("owner"+i,name,value)).join("")+'</fieldset>':'')+'<p role="alert"></p><div class="cfg-act"><button type="button" data-close>Close</button><button type="submit" class="primary">Save price</button></div></form>';
     document.body.appendChild(dlg);dlg.addEventListener("close",()=>dlg.remove(),{once:true});dlg.querySelector("[data-close]").onclick=()=>dlg.close();
     const form=dlg.querySelector("form"), output=form.querySelector("output"),error=form.querySelector('[role="alert"]'),submit=form.querySelector("[type=submit]");
     const read=name=>{const value=form.elements.namedItem(name).value.trim().replaceAll(".","");return !value?null:/^\d{1,15}$/.test(value)?Number(value):NaN;};
@@ -3844,9 +4033,19 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       const hasSplit=shared!==null||dedicated!==null;
       const remaining=total===null||!hasSplit?null:total-(shared??0)-(dedicated??0);
       output.textContent=Number.isFinite(remaining)?"Balance (Final − Shared − Dedicated): "+quoteMoney(remaining):"Balance appears when a delivery split is entered.";
-      submit.disabled=!Number.isFinite(total)||(hasSplit&&(!Number.isFinite(shared)||!Number.isFinite(dedicated)||remaining!==0));
+      const ownerVal=label=>{const i=owners.findIndex(([n])=>n===label);return i<0?null:read("owner"+i);};
+      let workBad=false;
+      for(const [key,label] of [["infra","TSS Infrastructure"],["integration","TSS Integration"]]){
+        const a=read("w-"+key+"-installation"),b=read("w-"+key+"-maintenance"),out=form.querySelector('[data-wo="'+key+'"]');
+        if(a===null&&b===null){out.textContent="";continue;}
+        const target=ownerVal(label),hasTarget=target!==null&&Number.isFinite(target);
+        out.textContent=hasTarget?"Balance ("+label+" \u2212 Installation \u2212 Maintenance): "+quoteMoney(target-(a||0)-(b||0)):"Enter both Installation and Maintenance.";
+        if(!Number.isFinite(a)||!Number.isFinite(b)||(hasTarget&&a+b!==target))workBad=true;
+      }
+      submit.disabled=!Number.isFinite(total)||(hasSplit&&(!Number.isFinite(shared)||!Number.isFinite(dedicated)||remaining!==0))||workBad;
+      const other={shared:dedicated,dedicated:shared};
       for(const button of form.querySelectorAll("[data-balance]")){
-        const source=button.dataset.balance==="shared"?dedicated:shared;
+        const source=other[button.dataset.balance];
         button.disabled=!Number.isFinite(total)||!Number.isFinite(source)||source>total;
       }
     };
@@ -3871,7 +4070,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     form.onsubmit=async e=>{
       e.preventDefault();balance();if(submit.disabled)return;submit.disabled=true;error.textContent="";
       try{
-        await quoteFetch({method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"price",total:read("total"),shared:read("shared"),dedicated:read("dedicated"),owners:Object.fromEntries(owners.map(([name],i)=>[name,read("owner"+i)]))})},"/"+encodeURIComponent(row.id)+".pdf");
+        await quoteFetch({method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({action:"price",total:read("total"),shared:read("shared"),dedicated:read("dedicated"),work:{infra:{installation:read("w-infra-installation"),maintenance:read("w-infra-maintenance")},integration:{installation:read("w-integration-installation"),maintenance:read("w-integration-maintenance")}},owners:Object.fromEntries(owners.map(([name],i)=>[name,read("owner"+i)]))})},"/"+encodeURIComponent(row.id)+".pdf");
         dlg.close();await loadServiceQuotes();
       }catch(err){error.textContent=errMsg(err);balance();}
     };balance();dlg.showModal();
@@ -3895,7 +4094,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   function openQuoteUpload(original){
     if(!quoteData.canUpload||$("quoteDialog"))return;
     const dlg=document.createElement("dialog");dlg.id="quoteDialog";dlg.className="cfg-dlg";
-    dlg.innerHTML='<form class="sales-followup-form"><h2>Upload submitted quotation</h2><label>Final submitted PDF (up to 5 MB) <input required name="pdf" type="file" accept="application/pdf,.pdf"></label><p id="quoteReadStatus" role="status">Choose a PDF to fill the quotation details automatically.</p><label>Quotation number <input name="number" required maxlength="80"></label><label>Customer Master <input name="customer" required autocomplete="off" list="quoteCustomerList" placeholder="Search customer name or code"></label><datalist id="quoteCustomerList"></datalist><input type="hidden" name="customerId"><label>Project <input name="project" required maxlength="240"></label><input type="hidden" name="submitted"><input type="hidden" name="validUntil"><fieldset><legend>Presales PIC / Co-PIC</legend>'+quoteData.contacts.map(m=>'<label><input type="checkbox" name="pics" value="'+esc(m.email)+'"> '+esc(m.name||m.email)+'</label>').join("")+'</fieldset><div class="quote-budget-form"><h3>Service Pricing Breakdown</h3><label>Grand Total Final (Rp) <input name="final-total" required inputmode="numeric" pattern="[0-9]{1,15}"></label><p>Leave allocations blank for a lump sum. Use shared or per-work amounts for each support role.</p><fieldset><legend>Final price by Service Owner</legend><label>TSS Infrastructure <input name="owner-infra" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS Integration <input name="owner-integration" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS PMO <input name="owner-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS SMO <input name="owner-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label></fieldset><details><summary>Budget allocations</summary><fieldset><legend>Delivery model · final price after discount</legend><label>Shared Services (Rp) <input name="delivery-shared" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Dedicated Services (Rp) <input name="delivery-dedicated" inputmode="numeric" pattern="[0-9]{1,15}"></label></fieldset><label>TSS Integration · Installation <input name="integration-install" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget PMO · TSS Integration <input name="integration-install-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Integration · Maintenance <input name="integration-maint" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget SMO · TSS Integration <input name="integration-maint-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Infrastruktur · Installation <input name="infra-install" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget PMO · TSS Infrastruktur <input name="infra-install-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Infrastruktur · Maintenance <input name="infra-maint" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget SMO · TSS Infrastruktur <input name="infra-maint-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>Shared Budget PMO <input name="shared-pmo" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Shared Budget SMO <input name="shared-smo" inputmode="numeric" pattern="[0-9]{1,15}"></label></details></div><p role="status"></p><div class="cfg-act"><button type="button" data-close>Close</button><button type="submit" class="primary">Upload quotation</button></div></form>';
+    dlg.innerHTML='<form class="sales-followup-form"><h2>Upload submitted quotation</h2><label>Final submitted PDF (up to 5 MB) <input required name="pdf" type="file" accept="application/pdf,.pdf"></label><p id="quoteReadStatus" role="status">Choose a PDF to fill the quotation details automatically.</p><label>Quotation number <input name="number" required maxlength="80"></label><label>Customer Master <input name="customer" required autocomplete="off" list="quoteCustomerList" placeholder="Search customer name or code"></label><datalist id="quoteCustomerList"></datalist><input type="hidden" name="customerId"><label>Project <input name="project" required maxlength="240"></label><input type="hidden" name="submitted"><input type="hidden" name="validUntil"><fieldset><legend>Presales PIC / Co-PIC</legend>'+quoteData.contacts.map(m=>'<label><input type="checkbox" name="pics" value="'+esc(m.email)+'"> '+esc(m.name||m.email)+'</label>').join("")+'</fieldset><div class="quote-budget-form"><h3>Service Pricing Breakdown</h3><label>Grand Total Final (Rp) <input name="final-total" required inputmode="numeric" pattern="[0-9]{1,15}"></label><p>Leave allocations blank for a lump sum.</p><fieldset><legend>Final price by Service Owner</legend><label>TSS Infrastructure <input name="owner-infra" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS Integration <input name="owner-integration" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS PMO <input name="owner-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label><label>TSS SMO <input name="owner-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Final price after discount (Rp)"></label></fieldset><details class="qf-more"><summary>Installation / Maintenance <small>(TSS Infrastructure &amp; TSS Integration)</small></summary><p>PMO and SMO stand alone. Installation + Maintenance must equal the total of that owner.</p><fieldset><legend>TSS Infrastructure</legend><label>Installation (Rp) <input name="work-infra-installation" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Maintenance (Rp) <input name="work-infra-maintenance" inputmode="numeric" pattern="[0-9]{1,15}"></label></fieldset><fieldset><legend>TSS Integration</legend><label>Installation (Rp) <input name="work-integration-installation" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Maintenance (Rp) <input name="work-integration-maintenance" inputmode="numeric" pattern="[0-9]{1,15}"></label></fieldset></details><details class="qf-more"><summary>Shared / Dedicated</summary><fieldset><legend>Delivery model \u00b7 final price after discount</legend><label>Shared Services (Rp) <input name="delivery-shared" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Dedicated Services (Rp) <input name="delivery-dedicated" inputmode="numeric" pattern="[0-9]{1,15}"></label></fieldset></details><details class="qf-more"><summary>Advanced \u00b7 legacy per-work allocations</summary><label>TSS Integration \u00b7 Installation <input name="integration-install" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget PMO \u00b7 TSS Integration <input name="integration-install-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Integration \u00b7 Maintenance <input name="integration-maint" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget SMO \u00b7 TSS Integration <input name="integration-maint-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Infrastruktur \u00b7 Installation <input name="infra-install" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget PMO \u00b7 TSS Infrastruktur <input name="infra-install-pmo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>TSS Infrastruktur \u00b7 Maintenance <input name="infra-maint" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Work budget (Rp)"></label><label>Budget SMO \u00b7 TSS Infrastruktur <input name="infra-maint-smo" inputmode="numeric" pattern="[0-9]{1,15}" placeholder="Optional (Rp)"></label><label>Shared Budget PMO <input name="shared-pmo" inputmode="numeric" pattern="[0-9]{1,15}"></label><label>Shared Budget SMO <input name="shared-smo" inputmode="numeric" pattern="[0-9]{1,15}"></label></details></div><p role="status"></p><div class="cfg-act"><button type="button" data-close>Close</button><button type="submit" class="primary">Upload quotation</button></div></form>';
     document.body.appendChild(dlg);dlg.addEventListener("close",()=>dlg.remove());dlg.querySelector("[data-close]").onclick=()=>dlg.close();
     const uploadForm=dlg.querySelector("form"), picker=uploadForm.elements.pdf, readStatus=$("quoteReadStatus"), upload=dlg.querySelector("[type=submit]");
     const customer=uploadForm.elements.customer,customerId=uploadForm.elements.customerId;
@@ -4083,7 +4282,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     if(top==="presales") sec=applyPresalesSection(sec);
     if(sec==="sales") {
       const search=new URLSearchParams(location.hash.split("?")[1]).get("search");
-      if(search!==null){ SALES.q=search; $("salesQ").value=search; renderSales(); }
+      if(search!==null){ SALES.q=search; $("salesQ").value=search; { const sq=search.toLowerCase(), hit=a=>(SITE.sales||[]).some(x=>(a?x.active==="1":x.active!=="1")&&String(x.name||"").toLowerCase().includes(sq)); if(isMaster&&sq&&!hit(true)&&hit(false)){ SALES.showInactive=true; $("salesInactive").checked=true; } } renderSales(); }
     }
     if(top==="presales"&&(proposalKey||filter)) proposalView="active";
     curPg=top;
@@ -4486,7 +4685,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     }
   }
   function renderPortal(){
-    renderPresalesLoadStatus();
+    renderPresalesLoadStatus(); loadPresalesStats();
     const st=SITE.site||{};
     if(isViewer()&&!siteFull){renderDashboard();renderProposals();return;}
     const techs=csv(st.technologies); $("techList").innerHTML=techs.map(t=>'<span>'+esc(t)+'</span>').join(""); $("psTech").hidden=!techs.length;
@@ -4499,7 +4698,8 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       const accounts=salesFor(member.name).length, expertise=csv(member.expertise);
       const email=member.email?'<a class="mail" href="mailto:'+esc(member.email)+'" aria-label="Email '+name+'"><svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8">'+IC.mail+'</svg>Email</a>':"";
       const actions=isMaster?'<div class="acts"><button class="link" type="button" data-mtoggle="'+id+'">'+(off?'Activate':'Deactivate')+'</button><button class="link" type="button" data-iedit="member|'+id+'">Edit</button><details class="pp-more"><summary aria-label="More actions for '+name+'">&#8943;</summary><div><button class="link del" type="button" data-idel="member|'+id+'">Delete</button></div></details></div>':"";
-      return '<article class="ps-mem'+(off?' off':'')+'" data-team-member="'+name+'" tabindex="0" aria-label="Open profile for '+name+'">'+(off?'<span class="soff-badge">Inactive</span>':'')+'<div class="band"></div><div class="avatar">'+
+      const prk=(!off&&canSeeDirectorySales()&&presalesStatsLoaded)?(presalesStats.get(pKey(member.name))||{}).rank||0:0;
+      return '<article class="ps-mem'+(off?' off':'')+'" data-team-member="'+name+'" tabindex="0" aria-label="Open profile for '+name+'">'+(off?'<span class="soff-badge">Inactive</span>':'')+(prk&&prk<=3?'<span class="srank r'+prk+'" title="Presales rank '+prk+' (this year)">Top '+prk+'</span>':'')+'<div class="band"></div><div class="avatar">'+
         (member.photo?'<img alt="" src="'+esc(member.photo)+'">':esc(initials(member.name)))+'</div><h3>'+name+'</h3><div class="role">'+esc(member.role)+'</div>'+
         (member.region?'<div class="region">'+esc(member.region)+'</div>':"")+
         (expertise.length?'<div class="chips">'+expertise.map(item=>'<span>'+esc(item)+'</span>').join("")+'</div>':"")+
@@ -4882,8 +5082,8 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   const PB_NAV_DEFAULT=["proposal","alur","tim","sales","product-team","kontak"];
   const PB_TYPES={heading:"Heading",text:"Text",cards:"Cards",links:"Links",button:"Button",image:"Image",callout:"Callout",divider:"Divider"};
   const PB_TOP_LABEL={presales:"Presales",inventaris:"Asset & Warranty"}, PB_TOP_DEFAULT=["presales","inventaris"];
-  const PB_EMPTY=()=>({nav:{order:[],hidden:[],topOrder:[],topHidden:[]},pages:[]});
-  const pbNorm=c=>{ c=c&&typeof c==="object"?c:PB_EMPTY(); c.nav=c.nav||{}; ["order","hidden","topOrder","topHidden"].forEach(k=>{ if(!Array.isArray(c.nav[k])) c.nav[k]=[]; }); c.pages=Array.isArray(c.pages)?c.pages:[]; c.pages.forEach(p=>{ if(p.area!=="inventaris") p.area="presales"; p.blocks=p.blocks||[]; }); return c; };
+  const PB_EMPTY=()=>({nav:{order:[],hidden:[],topOrder:[],topHidden:[],layout:{}},pages:[]});
+  const pbNorm=c=>{ c=c&&typeof c==="object"?c:PB_EMPTY(); c.nav=c.nav||{}; ["order","hidden","topOrder","topHidden"].forEach(k=>{ if(!Array.isArray(c.nav[k])) c.nav[k]=[]; }); if(!c.nav.layout||typeof c.nav.layout!=="object"||Array.isArray(c.nav.layout)) c.nav.layout={}; c.pages=Array.isArray(c.pages)?c.pages:[]; c.pages.forEach(p=>{ if(p.area!=="inventaris") p.area="presales"; p.blocks=p.blocks||[]; }); return c; };
   const pbTopList=(c=PB.cfg)=>[...c.nav.topOrder.filter(k=>PB_TOP_DEFAULT.includes(k)),...PB_TOP_DEFAULT.filter(k=>!c.nav.topOrder.includes(k))];
   const pbUid=()=>Math.random().toString(36).slice(2,10);
   const pbClone=o=>JSON.parse(JSON.stringify(o));
@@ -4917,6 +5117,20 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       :'<header class="pghead ps-head"><div><div class="eyebrow">Page</div><h1 class="sech">Page not found</h1><p class="lead">This page does not exist or is not published. <a href="#/'+(area==="inventaris"?"inventaris":"presales")+'">Go back</a></p></div></header>';
   }
   function pbNavIcon(d){ const s=document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("class","nav-ic"); s.setAttribute("fill","none"); s.setAttribute("stroke","currentColor"); s.setAttribute("stroke-width","1.8"); s.setAttribute("stroke-linecap","round"); s.setAttribute("stroke-linejoin","round"); s.setAttribute("aria-hidden","true"); const p=document.createElementNS("http://www.w3.org/2000/svg","path"); p.setAttribute("d",d); s.appendChild(p); return s; }
+  // ---- page layout (built-in pages): reorder / hide the blocks of a page ----
+  const LAY_ROOT={psQuotations:"quoteWorkspace"};
+  const LAY_PAGES=[["psDashboard","Dashboard"],["psQuotations","Services Quota"],["psProposal","Proposal Monitor"],["psAlur","Request Workflow"],["psRequests","Request Monitor"],["pgTim","Team"],["psSales","Sales Directory"],["psProductTeam","Product Team Directory"],["psOrg","Organization"],["psSkill","Skills"],["psSalesMonitor","Sales Team Monitor"],["pgKontak","Contact"]];
+  function layKids(sid){
+    const sec=$(LAY_ROOT[sid]||sid); if(!sec) return [];
+    const kids=[...sec.children].filter(k=>!k.matches("header.pghead,dialog,script,style,template"));
+    kids.forEach((k,i)=>{ if(k.dataset.lo===undefined) k.dataset.lo=String(i); });
+    return kids.map(k=>{ const h=k.querySelector("h1,h2,h3,h4,.eyebrow"), t=k.dataset.ltitle||(h&&uitNorm(h.textContent))||(k.id?k.id.replace(/([a-z])([A-Z])/g,"$1 $2"):"Section "+(Number(k.dataset.lo)+1)); return {el:k,key:k.dataset.lsec||k.id||("c"+k.dataset.lo),lo:Number(k.dataset.lo),title:String(t).slice(0,60)}; }).sort((a,b)=>a.lo-b.lo);
+  }
+  function layOrdered(sid,cfg){ const base=layKids(sid), o=((cfg.nav.layout||{})[sid]||{}).order||[]; const idx=k=>{ const i=o.indexOf(k); return i<0?1e6:i; }; return base.slice().sort((a,b)=>idx(a.key)-idx(b.key)||a.lo-b.lo); }
+  function applyLayout(){
+    const L=PAGES.nav.layout||{};
+    for(const [sid] of LAY_PAGES){ const cfg=L[sid]; if(!cfg) continue; const list=layOrdered(sid,PAGES), hid=new Set(cfg.hidden||[]); const root=list[0]&&list[0].el.parentElement; if(!root) continue; list.forEach(x=>{ root.appendChild(x.el); x.el.classList.toggle("pb-lhide",hid.has(x.key)); }); }
+  }
   function applyNav(){
     const master=!!(ME&&ME.master), hid=new Set(PAGES.nav.hidden), order=PAGES.nav.order;
     document.querySelectorAll("#sideSub .side-group").forEach(g=>{
@@ -4938,10 +5152,10 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   }
   function loadPages(force){
     if(pagesLoading) return; pagesLoading=true;
-    return api("getPages").then(d=>{ PAGES=pbNorm(d.published); UIT=(d&&d.uiTexts)||{}; pagesLoaded=true; applyNav(); uitStart(); }).catch(()=>{ pagesLoaded=true; }).finally(()=>{ pagesLoading=false; try{ showPage(); }catch(_){} });
+    return api("getPages").then(d=>{ PAGES=pbNorm(d.published); UIT=(d&&d.uiTexts)||{}; pagesLoaded=true; applyNav(); applyLayout(); uitStart(); }).catch(()=>{ pagesLoaded=true; }).finally(()=>{ pagesLoading=false; try{ showPage(); }catch(_){} });
   }
   // ---- builder state ----
-  const PB={cfg:null,pub:null,hasDraft:false,hist:[],sel:"",open:"",undo:[],redo:[],timer:0,saving:"",snapEl:null};
+  const PB={cfg:null,pub:null,hasDraft:false,hist:[],sel:"",lay:"psQuotations",open:"",undo:[],redo:[],timer:0,saving:"",snapEl:null};
   const pbNavList=(c=PB.cfg)=>[...c.nav.order.filter(k=>PB_NAV_DEFAULT.includes(k)),...PB_NAV_DEFAULT.filter(k=>!c.nav.order.includes(k))];
   const pbPage=()=>PB.cfg&&PB.cfg.pages.find(p=>p.id===PB.sel);
   function pbLoad(){
@@ -4957,7 +5171,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     $("pbStatus").innerHTML='<span class="pb-chip '+(ch?'warn':'ok')+'">'+(ch?'Unpublished changes':'Published')+'</span>'+(PB.saving?' <small>'+esc(PB.saving)+'</small>':'');
     $("pbPublish").disabled=!ch; $("pbDiscard").disabled=!PB.hasDraft&&!ch; $("pbUndo").disabled=!PB.undo.length; $("pbRedo").disabled=!PB.redo.length;
   }
-  function pbPaint(){ if(!PB.cfg) return; pbPaintStatus(); pbPaintTop(); pbPaintNav(); pbPaintPages(); pbPaintEditor(); pbPaintPreview(); }
+  function pbPaint(){ if(!PB.cfg) return; pbPaintStatus(); pbPaintTop(); pbPaintNav(); pbPaintLay(); pbPaintPages(); pbPaintEditor(); pbPaintPreview(); }
   const vis=(on,k,idx)=>'<button type="button" class="pb-vis'+(on?' on':'')+'" data-pb="'+k+'" data-i="'+idx+'" aria-pressed="'+on+'" title="'+(on?'Visible — click to hide':'Hidden — click to show')+'">'+(on?'Shown':'Hidden')+'</button>';
   const mv=(k,i,n)=>'<button type="button" data-pb="'+k+'-up" data-i="'+i+'" title="Move up"'+(i===0?' disabled':'')+'>▲</button><button type="button" data-pb="'+k+'-down" data-i="'+i+'" title="Move down"'+(i===n-1?' disabled':'')+'>▼</button>';
   function pbPaintTop(){
@@ -4968,6 +5182,13 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     const list=pbNavList(), hid=new Set(PB.cfg.nav.hidden);
     $("pbNav").innerHTML=list.map((k,i)=>'<div class="pb-row'+(hid.has(k)?' off':'')+'" data-i="'+i+'"><span class="pb-h" draggable="true" title="Drag to reorder">⋮⋮</span><span class="pb-t"><b>'+esc(PB_NAV_LABEL[k])+'</b><small>'+esc(PB_NAV_GROUP[k])+'</small></span><span class="pb-act">'+mv("nav",i,list.length)+vis(!hid.has(k),"nav-vis",i)+'</span></div>').join("");
   }
+  function pbPaintLay(){
+    const host=$("pbLay"); if(!host) return; const sel=$("pbLayPage");
+    if(!sel.options.length) sel.innerHTML=LAY_PAGES.map(([k,l])=>'<option value="'+k+'">'+esc(l)+'</option>').join("");
+    sel.value=PB.lay; const list=layOrdered(PB.lay,PB.cfg), hid=new Set(((PB.cfg.nav.layout||{})[PB.lay]||{}).hidden||[]);
+    host.innerHTML=list.length>1?list.map((x,i)=>'<div class="pb-row'+(hid.has(x.key)?' off':'')+'" data-i="'+i+'"><span class="pb-h" draggable="true" title="Drag to reorder">\u22ee\u22ee</span><span class="pb-t"><b>'+esc(x.title)+'</b></span><span class="pb-act">'+mv("lay",i,list.length)+vis(!hid.has(x.key),"lay-vis",i)+'</span></div>').join(""):'<p class="cb-empty">This page has a single block, so there is nothing to reorder.</p>';
+  }
+  function pbLayEdit(c,fn){ const l=c.nav.layout[PB.lay]=c.nav.layout[PB.lay]||{order:[],hidden:[]}; const list=layOrdered(PB.lay,c); l.order=list.map(x=>x.key); l.hidden=l.hidden||[]; fn(l,list); if(!l.hidden.length&&JSON.stringify(l.order)===JSON.stringify(layKids(PB.lay).map(x=>x.key))) delete c.nav.layout[PB.lay]; }
   function pbPaintPages(){
     const ps=PB.cfg.pages;
     $("pbPages").innerHTML=ps.length?ps.map((p,i)=>'<div class="pb-row'+(p.hidden?' off':'')+(p.id===PB.sel?' sel':'')+'" data-i="'+i+'"><span class="pb-h" draggable="true" title="Drag to reorder">⋮⋮</span><span class="pb-t" data-pb="page-sel" data-i="'+i+'"><b>'+esc(p.title)+'</b><small>'+(p.area==='inventaris'?'Asset Inventory':'Presales')+' · /p/'+esc(p.slug)+' · '+p.blocks.length+' blocks</small></span><span class="pb-act">'+mv("page",i,ps.length)+vis(!p.hidden,"page-vis",i)+'<button type="button" class="pb-del" data-pb="page-del" data-i="'+i+'" title="Delete page">×</button></span></div>').join(""):'<p class="cb-empty">No custom pages yet. Add one to publish your own content in the menu.</p>';
@@ -5010,6 +5231,8 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   { const root=$("psBuilder"); if(root){
     pbSortable($("pbTop"),(f,t)=>pbChange(c=>{ const l=pbTopList(c); pbMove(l,f,t); c.nav.topOrder=l; }));
     pbSortable($("pbNav"),(f,t)=>pbChange(c=>{ const l=pbNavList(c); pbMove(l,f,t); c.nav.order=l; }));
+    pbSortable($("pbLay"),(f,t)=>pbChange(c=>pbLayEdit(c,l=>pbMove(l.order,f,t))));
+    $("pbLayPage").addEventListener("change",e=>{ PB.lay=e.target.value; pbPaintLay(); });
     pbSortable($("pbPages"),(f,t)=>pbChange(c=>pbMove(c.pages,f,t)));
     root.addEventListener("click",e=>{
       const t=e.target.closest("[data-pb]"); if(!t) return; const a=t.dataset.pb, i=Number(t.dataset.i), b=t.dataset.b;
@@ -5017,6 +5240,8 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       else if(a==="top-vis"){ const k=pbTopList()[i], s=new Set(PB.cfg.nav.topHidden); if(!s.has(k)&&s.size>=PB_TOP_DEFAULT.length-1){ toast("At least one main menu item must stay visible."); return; } pbChange(c=>{ const q=new Set(c.nav.topHidden); if(q.has(k)) q.delete(k); else q.add(k); c.nav.topHidden=[...q]; }); }
       else if(a==="nav-up"||a==="nav-down") pbChange(c=>{ const l=pbNavList(c); const j=a==="nav-up"?i-1:i+1; if(j<0||j>=l.length) return; pbMove(l,i,j); c.nav.order=l; });
       else if(a==="nav-vis") pbChange(c=>{ const k=pbNavList(c)[i], s=new Set(c.nav.hidden); if(s.has(k)) s.delete(k); else s.add(k); c.nav.hidden=[...s]; });
+      else if(a==="lay-up"||a==="lay-down") pbChange(c=>{ const j=a==="lay-up"?i-1:i+1; pbLayEdit(c,(l)=>{ if(j<0||j>=l.order.length) return; pbMove(l.order,i,j); }); });
+      else if(a==="lay-vis") pbChange(c=>{ pbLayEdit(c,(l,list)=>{ const k=list[i].key, s=new Set(l.hidden||[]); if(s.has(k)) s.delete(k); else s.add(k); l.hidden=[...s]; }); });
       else if(a==="page-sel"){ PB.sel=PB.cfg.pages[i].id; PB.open=""; pbPaint(); }
       else if(a==="page-up"||a==="page-down") pbChange(c=>{ const j=a==="page-up"?i-1:i+1; if(j>=0&&j<c.pages.length) pbMove(c.pages,i,j); });
       else if(a==="page-vis") pbChange(c=>{ c.pages[i].hidden=c.pages[i].hidden?0:1; });
@@ -5055,7 +5280,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     $("pbPublish").onclick=async()=>{
       if(!pbChanged()) return; const label=prompt("Note for this version (optional):",""); if(label===null) return;
       clearTimeout(PB.timer); $("pbPublish").disabled=true;
-      try{ const r=await api("publishPages",PB.cfg,label||""); PB.pub=pbNorm(r.published); PAGES=pbNorm(pbClone(r.published)); PB.cfg=pbClone(PB.pub); PB.hist=r.history||[]; PB.hasDraft=false; PB.saving="Published just now"; applyNav(); pbPaint(); toast("Published. The team now sees the new menu and pages."); }
+      try{ const r=await api("publishPages",PB.cfg,label||""); PB.pub=pbNorm(r.published); PAGES=pbNorm(pbClone(r.published)); PB.cfg=pbClone(PB.pub); PB.hist=r.history||[]; PB.hasDraft=false; PB.saving="Published just now"; applyNav(); applyLayout(); pbPaint(); toast("Published. The team now sees the new menu and pages."); }
       catch(err){ toast(errMsg(err)); pbPaintStatus(); }
     };
     $("pbHistory").onclick=()=>{
@@ -5299,9 +5524,15 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   // ---- sales directory ----
   function salesCard(x){
     const pres=csv(x.presales), on=x.active==="1";
-    return '<article class="scard'+(on?'':' off')+'">'+(on?'':'<span class="soff-badge">Inactive</span>')
-      +'<div class="shead"><div class="savatar">'+(x.photo?'<img alt="" src="'+esc(x.photo)+'">':esc(initials(x.name)))+'</div><div style="min-width:0"><div class="sn">'+esc(x.name)+'</div>'+(x.email?'<a class="se" href="mailto:'+esc(x.email)+'">'+esc(x.email)+'</a>':'')+'</div></div>'
-      +(pres.length?'<div class="plabel">Presales</div><div class="pchips">'+pres.map((pp,i)=>'<span class="pchip">'+(i+1)+'. '+esc(pp)+'</span>').join("")+'</div>':'')
+    const tkey=String(x.team||x.mgr||x.gm||"").trim(), TP=["#1f9d86","#6d7df0","#d9822b","#c2455e","#2f9fd8","#8b5cf6","#4f9d3a","#b5832a"];
+    let th=0; for(const ch of tkey) th=(th*31+ch.charCodeAt(0))>>>0;
+    const tc=tkey?TP[th%TP.length]:"#8a97a3";
+    const lead=[x.mgr?"Mgr "+esc(x.mgr):"",x.gmName?"GM "+esc(x.gmName):""].filter(Boolean).join(" · ");
+    const rk=on&&canSeeDirectorySales()?salesRankMap.get(salesRankingKey(x.name))||0:0;
+    return '<article class="scard sp'+(on?'':' off')+'" data-sid="'+esc(x.id)+'" style="--tc:'+tc+'">'+(on?'':'<span class="soff-badge">Inactive</span>')+(rk?'<span class="srank r'+rk+'" title="Peringkat '+rk+' Services (periode aktif)">Top '+rk+'</span>':'')
+      +'<div class="shead"><div class="savatar">'+(x.photo?'<img alt="" src="'+esc(x.photo)+'">':esc(initials(x.name)))+'</div><div style="min-width:0"><div class="sn">'+esc(x.name)+'</div>'+(tkey?'<div class="ssub"><span class="steam">'+esc(x.team||tkey)+'</span>'+'</div>':'')+(x.email?'<span class="se" data-nocopy title="'+esc(x.email)+'">'+esc(x.email)+'</span>':'')+'</div></div>'
+      +(x.email?'<div class="scontact" role="group" aria-label="Contact '+esc(x.name)+'"><a class="sbtn" href="mailto:'+esc(x.email)+'" data-cp="1" title="Send email" aria-label="Send email to '+esc(x.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></a><button type="button" class="cp-mail sbtn" data-emails="'+esc(x.email)+'" title="Copy email" aria-label="Copy email of '+esc(x.name)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>':'')
+      +(pres.length?'<div class="plabel">Presales</div><div class="pstack"><div class="pav-row">'+pres.slice(0,4).map((pp,i)=>{ const m=(SITE.members||[]).find(z=>String(z.name||"").trim().toLowerCase()===pp.trim().toLowerCase()), PC=[["#d6f0e8","#0f5f50"],["#fbe3cf","#7a3d0c"],["#e6defa","#3f2a85"],["#d6edf9","#14527a"]][i%4]; return '<span class="pav" style="background:'+PC[0]+';color:'+PC[1]+'" title="'+esc(pp)+(i===0?' (main PIC)':'')+'">'+(m&&m.photo?'<img alt="" src="'+esc(m.photo)+'">':esc(initials(pp)))+'</span>'; }).join("")+(pres.length>4?'<span class="pav pmore">+'+(pres.length-4)+'</span>':'')+'</div><div class="pnames"><b>'+esc(pres[0])+'</b> <small>main PIC</small>'+(pres.length>1?'<span>'+pres.slice(1).map(esc).join(", ")+'</span>':'')+'</div></div>':'')
       +(canSeeDirectorySales()?'<button type="button" class="link" data-sales-achievement="'+esc(x.id)+'">Services achievement</button>':"")
       +(isMaster?'<div class="sacts"><button class="link" type="button" data-stoggle="'+esc(x.id)+'">'+(on?'Deactivate':'Activate')+'</button><button class="link" type="button" data-iedit="sales|'+esc(x.id)+'">Edit</button><button class="link del" type="button" data-idel="sales|'+esc(x.id)+'">Delete</button></div>':'')
       +'</article>';
@@ -5376,7 +5607,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   });
   function renderSales(){
     const el=$("salesGrid"); if(!el) return;
-    renderSalesOrg();
+    renderSalesOrg(); loadSalesRank();
     const q=SALES.q.toLowerCase(); const activeOnly=!(isMaster&&SALES.showInactive);
     const list=SITE.sales.filter(x=>(!activeOnly||x.active==="1")&&(!q||[x.name,x.email,x.team,x.gm,x.gmName,x.mgr,x.director,x.directorName,x.presales].some(v=>String(v||"").toLowerCase().includes(q))));
     // Kelompokkan bertingkat: Director -> GM -> Manager -> Sales
@@ -5795,6 +6026,102 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   }
 
   function canSeeDirectorySales(){return !!ME?.quotationManager&&!ME?.previewAs;}
+  let salesRankLoading=false,salesRankLoaded=false;
+  async function loadSalesRank(){
+    if(salesRankLoading||salesRankLoaded||!canSeeDirectorySales())return;
+    salesRankLoading=true;
+    try{
+      const {rows,history}=await directoryServices(), yr=String(history.year), tot=new Map();
+      for(const r of history.sales||[]){const k=salesRankingKey(r.name);tot.set(k,(tot.get(k)||0)+r.total);}
+      for(const r of rows){ if(!r.salesPic||!String(r.submitted||"").startsWith(yr)||!r.budget)continue; const v=JSON.parse(r.budget).total; if(!Number.isFinite(v))continue; const k=salesRankingKey(salesInfo(r.salesPic)?.name||r.salesPic); tot.set(k,(tot.get(k)||0)+v); }
+      salesRankMap=new Map([...tot].filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map((e,i)=>[e[0],i+1]));
+      salesTotals=tot; salesRankAll=new Map([...tot].filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map((e,i)=>[e[0],i+1]));
+      salesRankLoaded=true; renderSales();
+    }catch(e){}finally{salesRankLoading=false;}
+  }
+  const pKey=n=>String(n||"").trim().toLowerCase();
+  const mgrMemberName=()=>{ if(!canSeeDirectorySales())return null; const em=pKey(ME&&ME.email); if(!em)return null; const m=(SITE.members||[]).find(x=>pKey(x.email)===em)||(quoteData.contacts||[]).find(x=>pKey(x.email)===em); return m&&m.name||null; };
+  const isOwnCustomer=r=>{const k=quoteDirectoryKey(r.customerDisplay||r.customer); return !!k&&ownCustomers.some(c=>{const o=quoteDirectoryKey(c); return !!o&&(o===k||(o.length>=8&&k.length>=8&&(k.includes(o)||o.includes(k))));});};
+  async function loadPresalesStats(){
+    if(presalesStatsLoading||presalesStatsLoaded||!canSeeDirectorySales())return;
+    presalesStatsLoading=true;
+    try{
+      const [{rows,history},mr]=await Promise.all([directoryServices(),fetch("/api/presalesRankMode",{cache:"no-store"}).then(r=>r.json()).catch(()=>null)]);
+      const mode=mr&&mr.result&&mr.result.mode||"main", yr=String(new Date().getFullYear()), acc=new Map();
+      if(mr&&mr.result&&Array.isArray(mr.result.ownCustomers))ownCustomers=mr.result.ownCustomers;
+      const mgrN=mgrMemberName(), addM=(q,v)=>{ if(!mgrN)return; const k=pKey(mgrN); if(!acc.has(k))acc.set(k,{count:0,total:0,rank:0}); const g=acc.get(k); g.count+=q; g.total+=v; };
+      if(history&&String(history.year)===yr)for(const a of history.accounts||[]){ if(isOwnCustomer({customer:a.name}))addM(0,Number(a.total)||0); }
+      for(const r of rows){
+        if(!String(r.submitted||"").startsWith(yr))continue;
+        if(isOwnCustomer(r)){let v0=null;try{v0=r.budget?JSON.parse(r.budget).total:null;}catch(_){} addM(1,Number.isFinite(v0)?v0:0);continue;}
+        const names=(r.picNames||[]).filter(Boolean); if(!names.length)continue;
+        let v=null; try{v=r.budget?JSON.parse(r.budget).total:null;}catch(_){}
+        for(const n of (mode==="main"?[names[0]]:names)){
+          const k=pKey(n); if(!acc.has(k))acc.set(k,{count:0,total:0,rank:0});
+          const g=acc.get(k); g.count++; if(Number.isFinite(v))g.total+=mode==="split"?v/names.length:v;
+        }
+      }
+      [...acc.values()].sort((a,b)=>b.total-a.total).forEach((g,i)=>{g.rank=g.total>0?i+1:0;});
+      presalesStats=acc; presalesStatsLoaded=true; presalesStatsMode=mode;
+      if($("teamGrid")&&$("teamGrid").children.length)renderPortal();
+    }catch(e){}finally{presalesStatsLoading=false;}
+  }
+  const presalesStatHtml=name=>{
+    if(!canSeeDirectorySales()||!presalesStatsLoaded)return "";
+    const g=presalesStats.get(pKey(name))||{count:0,total:0,rank:0};
+    return '<div class="pstat" aria-label="Services tagged to '+esc(name)+'"><span><small>Quotes</small><b>'+g.count+'</b></span><span><small>Value</small><b>'+(g.total>0?quoteMoney(g.total):"\u2014")+'</b></span><span><small>Rank</small><b>'+(g.rank?"#"+g.rank:"\u2014")+'</b></span></div><p class="pstat-note">'+({main:"As Main PIC only",all:"All tagged quotations (not additive)",split:"Value split among tagged presales"}[presalesStatsMode]||"")+'</p>';
+  };
+  function presalesManagerHtml(rows,mgrName,history){
+    const mk=pKey(mgrName), mode=presalesStatsMode, yr=String(new Date().getFullYear()), per=new Map();
+    let team={n:0,v:0}, own={n:0,v:0}, oc={n:0,v:0}; const ocBy=new Map();
+    for(const r of rows){
+      if(!String(r.submitted||"").startsWith(yr))continue;
+      if(isOwnCustomer(r)){let v0=null;try{v0=r.budget?JSON.parse(r.budget).total:null;}catch(_){} const val0=Number.isFinite(v0)?v0:0; oc.n++;oc.v+=val0; const cn=r.customerDisplay||r.customer; if(!ocBy.has(cn))ocBy.set(cn,{n:0,v:0}); const gg=ocBy.get(cn); gg.n++; gg.v+=val0; continue;}
+      const names=(r.picNames||[]).filter(Boolean); if(!names.length)continue;
+      let v=null; try{v=r.budget?JSON.parse(r.budget).total:null;}catch(_){}
+      const val=Number.isFinite(v)?v:0, others=names.filter(n=>pKey(n)!==mk), mine=names.length!==others.length;
+      const ownHit=mode==="main"?pKey(names[0])===mk:mine;
+      if(ownHit){own.n++;own.v+=mode==="split"?val/names.length:val;}
+      const teamHit=mode==="main"?pKey(names[0])!==mk:others.length>0;
+      if(teamHit){team.n++;team.v+=mode==="split"?val*others.length/names.length:val;}
+      for(const n of (mode==="main"?(pKey(names[0])!==mk?[names[0]]:[]):others)){
+        if(!per.has(n))per.set(n,{n:0,v:0}); const g=per.get(n); g.n++; g.v+=mode==="split"?val/names.length:val;
+      }
+    }
+    if(history&&String(history.year)===yr)for(const a of history.accounts||[]){
+      if(!isOwnCustomer({customer:a.name}))continue;
+      const val=Number(a.total)||0; oc.v+=val; if(!ocBy.has(a.name))ocBy.set(a.name,{n:0,v:0,h:0}); const gg=ocBy.get(a.name); gg.v+=val; gg.h=(gg.h||0)+val;
+    }
+    const money=x=>x>0?quoteMoney(x):"\u2014";
+    const perHtml=[...per].sort((a,b)=>b[1].v-a[1].v).map(([n,g])=>'<li><span>'+esc(n)+' <small>'+g.n+' quotation'+(g.n>1?'s':'')+'</small></span><strong>'+money(g.v)+'</strong></li>').join("");
+    return '<section class="pmgr"><h4 class="pach-h">Presales Manager view \u00b7 '+yr+'</h4>'
+      +'<div class="pmgr-line team"><div><b>Team presales total</b><small>Services from other presales (excl. your own)</small></div><div class="pmgr-v"><b>'+money(team.v)+'</b><small>'+team.n+' quotation'+(team.n===1?'':'s')+'</small></div></div>'
+      +(perHtml?'<ul class="pmgr-list">'+perHtml+'</ul>':'')
+      +'<div class="pmgr-line own"><div><b>Your own customers</b><small>Quoted by you \u2014 separate from the team total'+(ocBy.size?': '+[...ocBy.keys()].map(esc).join(", "):'')+'</small></div><div class="pmgr-v"><b>'+money(oc.v)+'</b><small>'+oc.n+' quotation'+(oc.n===1?'':'s')+'</small></div></div>'
+      +(ocBy.size>0?'<ul class="pmgr-list">'+[...ocBy].map(([n,g])=>'<li><span>'+esc(n)+' <small>'+(g.h?'historical '+money(g.h)+(g.n?' + ':''):'')+(g.n?g.n+' quotation'+(g.n>1?'s':''):'')+'</small></span><strong>'+money(g.v)+'</strong></li>').join("")+'</ul>':'')
+      +'<div class="pmgr-line own"><div><b>Tagged to you</b><small>Other services entered under your name</small></div><div class="pmgr-v"><b>'+money(own.v)+'</b><small>'+own.n+' quotation'+(own.n===1?'':'s')+'</small></div></div>'
+      +(mode==="all"?'<p class="pstat-note">Rule "all tagged": a quotation tagged to you and others appears in both lines.</p>':'')+'</section>';
+  }
+  function presalesAchievementHtml(rows,person){
+    const k=pKey(person), mode=presalesStatsMode, byYear=new Map();
+    for(const r of rows){
+      if(isOwnCustomer(r))continue;
+      const names=(r.picNames||[]).filter(Boolean); if(!names.length)continue;
+      if(!(mode==="main"?pKey(names[0])===k:names.some(n=>pKey(n)===k)))continue;
+      let v=null; try{v=r.budget?JSON.parse(r.budget).total:null;}catch(_){}
+      if(Number.isFinite(v)&&mode==="split")v=v/names.length;
+      const y=String(r.submitted||"").slice(0,4)||"?"; if(!byYear.has(y))byYear.set(y,[]); byYear.get(y).push({r,v});
+    }
+    if(!byYear.size)return '<p class="pstat-note">No submitted services tagged to this presales ('+({main:"as Main PIC",all:"any tag",split:"split"}[mode]||"")+').</p>';
+    return '<h4 class="pach-h">Services tagged by year</h4>'+[...byYear].sort((a,b)=>b[0].localeCompare(a[0])).map(([y,list])=>{
+      const tot=list.reduce((t,x)=>t+(x.v||0),0);
+      return '<section class="pach-y"><div class="pach-yh"><b>'+esc(y)+'</b><span>'+list.length+' quotation'+(list.length>1?'s':'')+' \u00b7 '+(tot>0?quoteMoney(tot):"\u2014")+'</span></div><ul>'+list.map(x=>'<li><span>'+esc(x.r.customerDisplay||x.r.customer)+' <small>'+esc(x.r.project||"")+'</small></span><strong>'+(x.v!=null?quoteMoney(x.v):"Price not recorded")+'</strong></li>').join("")+'</ul></section>';
+    }).join("");
+  }
+  document.addEventListener("click",async e=>{
+    const b=e.target.closest&&e.target.closest("[data-presales-profile]"); if(!b)return;
+    await loadPresalesStats(); openPresalesProfile(b.dataset.presalesProfile);
+  });
   async function directoryServices(){
     const [quotes,history]=await Promise.all([
       quoteFetch({cache:"no-store"}),
@@ -5863,8 +6190,36 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   $("salesGrid").addEventListener("click",event=>{
     const trigger=event.target.closest("[data-sales-achievement]");
     const sales=trigger&&SITE.sales.find(row=>row.id===trigger.dataset.salesAchievement);
-    if(sales)openDirectoryDetail(null,sales);
+    if(sales){openDirectoryDetail(null,sales);return;}
+    const head=event.target.closest("#psSales .scard.sp .shead, #psSales .scard.sp .pstack");
+    if(head&&!event.target.closest("a,button")){const x=SITE.sales.find(row=>row.id===head.closest(".scard").dataset.sid); if(x)openSalesProfile(x);}
   });
+  function openSalesProfile(x){
+    if($("salesProfile"))return;
+    const pres=csv(x.presales), on=x.active==="1", tkey=String(x.team||x.mgr||x.gm||"").trim();
+    const card=document.querySelector('#psSales .scard.sp[data-sid="'+CSS.escape(x.id)+'"]'), tc=card?card.style.getPropertyValue("--tc"):"#1f9d86";
+    const key=salesRankingKey(x.name), tot=salesTotals.get(key), rank=salesRankAll.get(key), seeVal=canSeeDirectorySales()&&salesRankLoaded;
+    const PC=[["#d6f0e8","#0f5f50"],["#fbe3cf","#7a3d0c"],["#e6defa","#3f2a85"],["#d6edf9","#14527a"]];
+    const dlg=document.createElement("dialog"); dlg.id="salesProfile"; dlg.className="cfg-dlg sprof"; dlg.style.setProperty("--tc",tc);
+    dlg.setAttribute("aria-labelledby","salesProfileTitle");
+    const stat=(l,v)=>'<div class="sp-stat"><small>'+l+'</small><b>'+v+'</b></div>';
+    dlg.innerHTML='<div class="sp-hero"><div class="sp-av">'+(x.photo?'<img alt="" src="'+esc(x.photo)+'">':esc(initials(x.name)))+(rank&&rank<=3?'<span class="sp-top r'+rank+'">Top '+rank+'</span>':'')+'</div>'
+      +'<div class="sp-id"><div class="sp-eyebrow">'+esc([x.directorName?"Director ERI · "+x.directorName:""].filter(Boolean).join(""))+'</div><h2 id="salesProfileTitle">'+esc(x.name)+'</h2>'
+      +'<div class="sp-line"><span class="sp-team">SALES'+(tkey?' · '+esc(x.team||tkey):'')+'</span>'+(on?'':'<span class="sp-off">Inactive</span>')+'<span class="sp-lead">'+[x.mgr?"Mgr "+esc(x.mgr):"",x.gmName?"GM "+esc(x.gmName):""].filter(Boolean).join(" · ")+'</span></div></div></div>'
+      +'<div class="sp-body">'
+      +(x.email?'<div class="sp-row"><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:'+esc(x.email)+'" data-cp="1">'+esc(x.email)+'</a><button type="button" class="cp-mail sbtn" data-emails="'+esc(x.email)+'" aria-label="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>':'')
+      +(pres.length?'<div class="sp-row"><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.2a5 5 0 0 1 5 4.8"/></svg></span><div class="sp-pres">'+pres.map((pp,i)=>{const m=(SITE.members||[]).find(z=>String(z.name||"").trim().toLowerCase()===pp.trim().toLowerCase()),c=PC[i%4]; return '<span class="sp-p"><span class="pav" style="background:'+c[0]+';color:'+c[1]+'">'+(m&&m.photo?'<img alt="" src="'+esc(m.photo)+'">':esc(initials(pp)))+'</span>'+esc(pp)+(i===0?' <small>PIC utama</small>':'')+'</span>';}).join("")+'</div></div>':'')
+      +(seeVal?'<div class="sp-stats">'+stat("Services "+new Date().getFullYear(),tot>0?quoteMoney(tot):"—")+stat("Peringkat sales",rank?"#"+rank:"—")+stat("Presales PIC",pres.length+" orang")+'</div>':'')
+      +'</div><form method="dialog" class="cfg-act sp-act">'+(canSeeDirectorySales()?'<button type="button" class="btn primary" data-sp-ach>Services achievement</button>':'')+(isMaster?'<button type="button" class="btn" data-sp-edit>Edit profil</button>':'')+'<button class="btn" autofocus>Close</button></form>';
+    document.body.append(dlg);
+    dlg.addEventListener("close",()=>dlg.remove());
+    dlg.addEventListener("click",ev=>{
+      if(ev.target===dlg){dlg.close();return;}
+      if(ev.target.closest("[data-sp-ach]")){dlg.close();openDirectoryDetail(null,x);}
+      else if(ev.target.closest("[data-sp-edit]")){dlg.close();const b=document.querySelector('[data-iedit="sales|'+CSS.escape(x.id)+'"]');if(b)b.click();}
+    });
+    dlg.showModal();
+  }
 
   let cmBulkPick=null;
   function cmInitPage(){
@@ -5925,11 +6280,20 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   /* ---- Request Monitor: sales requests that arrive by e-mail ---- */
   const RQ_TYPES={proposal:"Proposal",service:"Services Pricing",config:"Config / Sizing",bestprice:"Best Price"}, RQ_ST={new:"Awaiting response",responded:"Responded",done:"Completed",ignored:"Ignored"}, RQ_SLA_H=4, RQ_PHASE={config:"Step 3",service:"Step 4",bestprice:"Step 5"}, RQ_TAGS=[["[Proposal]","Proposal / tender","Customer name - requirements summary","Project or RFP name:"],["[Config]","Config / Sizing","Customer name - sizing requirements","Workload and capacity requirements:"],["[Harga]","Services Pricing","Customer name - services to quote","Scope of services (estimated effort or SOW):"],["[Best Price]","Best Price","Customer name - product or BoM","Product or BoM and target price:"]];
   const rqMine=()=>!!(ME&&ME.email&&!ME.master&&!ME.presales);
-  let RQ=[], rqF={q:"",st:"all",type:"",assignee:"all"};
+  let RQ=[], rqF={q:"",st:"all",type:"",assignee:"all"}, rqExportRows=[];
   const rqDur=ms=>{ if(!Number.isFinite(ms)||ms<0) return "—"; const m=Math.round(ms/60000); if(m<60) return m+" min"; const h=Math.floor(m/60); if(h<24) return h+"h "+String(m%60).padStart(2,"0")+"m"; const d=Math.floor(h/24); return d+" days "+(h%24)+"h"; };
   const rqWhen=iso=>{ const d=new Date(iso); return isNaN(d)?"—":d.toLocaleString("en-GB",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}); };
   const rqResp=r=>r.firstResponseAt?new Date(r.firstResponseAt)-new Date(r.receivedAt):null;
   async function loadRequests(){ loadSalesFollowups(); if(!$("rqTable")) return; $("rqTable").innerHTML='<p class="lead">Loading…</p>'; try{ await loadCM(false); }catch(_){} try{ if(!rqMine()&&typeof siteFull!=="undefined"&&!siteFull) await loadSite(); }catch(_){} try{ RQ=await api(rqMine()?"getMyRequests":"getRequests")||[]; const h=$("psRequests").querySelector("h1"); if(h) h.textContent=rqMine()?"My Requests":"Request Monitor"; const l=$("psRequests").querySelector(".lead"); if(l) l.textContent=rqMine()?"Track your requests to the ERI Presales team and see whether they have received a response.":"Track requests emailed to the ERI Presales team and measure response times. Automatically assigned request types can be corrected."; }catch(e){ $("rqTable").innerHTML='<p class="lead">'+esc(errMsg(e))+'</p>'; return; } renderRequests(); }
+  function renderRqTrend(mon){
+    const host=$("rqTrend"),months=new Map();
+    for(const r of mon){const m=String(r.receivedAt||"").slice(0,7);if(!m)continue;const v=months.get(m)||{n:0,done:0,rs:[]};v.n++;if(r.status==="done")v.done++;const x=rqResp(r);if(x!==null&&x>=0)v.rs.push(x);months.set(m,v);}
+    const list=[...months].sort().slice(-6);
+    if(list.length<2){host.hidden=true;return;}
+    const max=Math.max(1,...list.map(([,v])=>v.n));
+    host.hidden=false;
+    host.innerHTML='<header class="home-panel-head"><div><h3>Request trend</h3></div><span class="home-panel-note">last '+list.length+' months · all requests</span></header><table class="cm-tbl"><thead><tr><th>Month</th><th>Requests</th><th></th><th>Completed</th><th>Avg response</th><th>Within '+RQ_SLA_H+' h</th></tr></thead><tbody>'+list.map(([m,v])=>{const avg=v.rs.length?v.rs.reduce((a,b)=>a+b,0)/v.rs.length:null,within=v.rs.length?Math.round(v.rs.filter(x=>x<=RQ_SLA_H*36e5).length/v.rs.length*100):null;return'<tr><td>'+m+'</td><td>'+v.n+'</td><td style="width:35%"><div class="annual-track" aria-hidden="true"><i class="annual-current" style="width:'+(v.n/max*100)+'%"></i></div></td><td>'+v.done+'</td><td>'+(avg===null?"—":rqDur(avg))+'</td><td>'+(within===null?"—":within+"%")+'</td></tr>';}).join("")+'</tbody></table>';
+  }
   function renderRequests(){
     const requestFilter=new URLSearchParams(location.hash.split("?")[1]||"");
     if(requestFilter.get("status")==="new") rqF.st="new";
@@ -5957,12 +6321,15 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
       const person=(SITE.members||[]).find(member=>String(member.email||"").toLowerCase().trim()===email.toLowerCase());
       return person?.name||email;
     };
+    rqExportRows=rows.map(r=>{const resp=rqResp(r);return[String(r.receivedAt||"").replace("T"," ").slice(0,16),String(r.id||""),r.subject||"",r.sales||"",r.customer||"",RQ_TYPES[r.type]||"Unclassified",RQ_ST[r.status]||r.status||"",assigneeName(r),r.responder||"",resp===null?null:Math.round(resp/36e4)/10];});
+    renderRqTrend(mon);
     $("rqTable").innerHTML=rows.length?'<table class="cm-tbl rq-tbl"><thead><tr><th>Received</th><th>Subject and sales contact</th><th>Customer</th><th>Request type</th><th>Status</th><th>Response time</th><th></th></tr></thead><tbody>'+rows.map(r=>{
       const resp=rqResp(r), wait=r.status==="new"?now-new Date(r.receivedAt):null, late=(wait!==null&&wait>RQ_SLA_H*36e5)||(resp!==null&&resp>RQ_SLA_H*36e5);
       return '<tr class="'+(r.status==="new"?"un":"")+'"><td>'+esc(rqWhen(r.receivedAt))+'</td><td><b>'+esc(r.subject||"(no subject)")+'</b>'+(String(r.id).startsWith("app-")?'<br><small>'+esc(r.id)+'</small><details><summary>Request details</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.snippet)+'</p></details>':"")+'<br><span class="rq-who">'+(mine?"":av(r))+'<span class="cm-mut">'+esc(r.sales||r.fromEmail)+(r.fromEmail&&!mine?' · <a href="mailto:'+esc(r.fromEmail)+'">'+esc(r.fromEmail)+'</a>':"")+(r.link?' · <a href="'+esc(r.link)+'" target="_blank" rel="noopener noreferrer">Email ↗</a>':"")+'</span></span></td><td>'+custSel(r)+'</td><td>'+typeSel(r)+'</td><td><span class="cm-tag '+(r.status==="new"?"un":"ok")+'">'+esc(RQ_ST[r.status]||r.status)+'</span></td><td class="'+(late?"rq-late":"")+'">'
         +(resp!==null?rqDur(resp)+'<br><span class="cm-mut">by '+esc(r.responder||"—")+'</span>':wait!==null?'Waiting '+rqDur(wait):"—")+(isMaster?'<br><select data-rq-asg="'+esc(r.id)+'" aria-label="Assigned to" class="rq-asg"><option value="">Unassigned</option>'+(SITE.members||[]).filter(m=>m.email&&m.inactive!=="1").map(m=>'<option value="'+esc(String(m.email).toLowerCase())+'"'+(String(r.assignee||"").toLowerCase()===String(m.email).toLowerCase()?" selected":"")+'>'+esc(m.name||m.email)+'</option>').join("")+'</select>':(r.assignee&&!mine?'<br><span class="cm-mut">Assigned to '+esc(assigneeName(r))+'</span>':""))+'</td><td class="rq-act">'+(mine?"":
         (r.status==="new"?'<button type="button" class="btn" data-rq-st="responded" data-id="'+esc(r.id)+'">Acknowledge</button>':"")+(r.status!=="done"?'<button type="button" class="btn" data-rq-st="done" data-id="'+esc(r.id)+'">Completed</button>':"")+'<button type="button" class="btn" data-rq-st="ignored" data-id="'+esc(r.id)+'" title="Not a request">Ignore</button>')+'</td></tr>'; }).join("")+'</tbody></table>':'<p class="lead">No requests found. Use New request to create a request.</p>';
   }
+  document.addEventListener("click",e=>{if(e.target.closest("#rqExport"))xlsxSave("requests-"+exportStamp()+".xlsx","Requests",["Received","Request ID","Subject","Sales","Customer","Type","Status","Assigned to","Responded by","Response time (hours)"],rqExportRows);});
   async function rqPatch(id,patch){ try{ const r=await api("updateRequest",id,patch); RQ=RQ.map(x=>x.id===id?r:x); renderRequests(); }catch(e){ toast(errMsg(e)); } }
   async function loadSalesFollowups(){
     const host=$("salesFollowups");if(!host||!ME?.email)return;
@@ -6275,12 +6642,48 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
     if(key==="vmware") return '<div class="sk-issuer vmware" aria-label="VMware"><b>vmware</b></div>';
     return '<div class="sk-issuer" aria-label="'+esc(name)+'"><b>'+esc(name)+'</b></div>';
   }
+  function openPresalesProfile(person){
+    if($("presProfile"))return;
+    const lk=pKey(person), member=(SITE.members||[]).find(m=>pKey(m.name)===lk)||{name:person};
+    const off=member.inactive==="1", expertise=csv(member.expertise), accounts=salesFor(member.name).length;
+    const g=presalesStatsLoaded?presalesStats.get(lk):null, rank=g&&g.rank||0, see=canSeeDirectorySales()&&presalesStatsLoaded;
+    const fmt=v=>{if(!v)return "";const d=new Date(v+"T00:00:00");return isNaN(d)?esc(v):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
+    const certs=(SITE.skills||[]).filter(sk=>pKey(sk.person)===lk).filter(sk=>String(sk.cert||"").trim()||sk.certFileName||sk.certDate).sort((a,b)=>String(b.certDate||"").localeCompare(String(a.certDate||"")));
+    const certHtml=certs.length?certs.map(sk=>{const issuer=issuerForSkill(sk), meta=[sk.domain,fmt(sk.certDate)].filter(Boolean).map(esc).join(" \u00b7 "); return '<article class="sk-detail-row">'+issuerHtml(issuer)+'<div class="sk-detail-info"><div class="sk-detail-name">'+esc(sk.cert||"Certification")+'</div>'+(meta?'<div class="sk-detail-meta">'+meta+'</div>':'')+'</div><div class="sk-detail-actions">'+(sk.certFileName?'<a class="sk-detail-open" href="/api/certificate/'+encodeURIComponent(sk.id)+'" target="_blank" rel="noopener">Open certificate \u2197</a>':'<span class="sk-detail-meta">No file uploaded</span>')+'</div></article>';}).join(""):'<div class="sk-detail-empty">No certificates have been added for this Presales member.</div>';
+    const stat=(l,v)=>'<div class="sp-stat"><small>'+l+'</small><b>'+v+'</b></div>';
+    const dlg=document.createElement("dialog"); dlg.id="presProfile"; dlg.className="cfg-dlg sprof"; dlg.style.setProperty("--tc","#1f9d86");
+    dlg.setAttribute("aria-labelledby","presProfileTitle");
+    dlg.innerHTML='<div class="sp-hero"><div class="sp-av">'+(member.photo?'<img alt="" src="'+esc(member.photo)+'">':esc(initials(person)))+(rank&&rank<=3?'<span class="sp-top r'+rank+'">Top '+rank+'</span>':'')+'</div>'
+      +'<div class="sp-id"><div class="sp-eyebrow">Presales Team</div><h2 id="presProfileTitle">'+esc(member.name||person)+'</h2>'
+      +'<div class="sp-line">'+(member.role?'<span class="sp-team">'+esc(member.role)+'</span>':'')+(member.region?'<span class="sp-lead">'+esc(member.region)+'</span>':'')+(off?'<span class="sp-off">Inactive</span>':'')+'</div></div></div>'
+      +'<div class="sp-body">'
+      +(member.email?'<div class="sp-row"><span class="sp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><a href="mailto:'+esc(member.email)+'" data-cp="1">'+esc(member.email)+'</a><button type="button" class="cp-mail sbtn" data-emails="'+esc(member.email)+'" aria-label="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copy</span></button></div>':'')
+      +(expertise.length?'<div class="chips sp-chips">'+expertise.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div>':'')
+      +(member.coverage?'<div class="cov">Coverage: '+esc(member.coverage)+'</div>':'')
+      +(see?'<div class="sp-stats">'+stat("Quotations "+new Date().getFullYear(),g?g.count:0)+stat("Services value",g&&g.total>0?quoteMoney(g.total):"\u2014")+stat("Rank",rank?"#"+rank:"\u2014")+'</div><p class="pstat-note">'+({main:"As Main PIC only",all:"All tagged quotations (not additive)",split:"Value split among tagged presales"}[presalesStatsMode]||"")+'</p><div class="pach" data-pach role="status">Loading services tagged\u2026</div>':'')
+      +'<details class="sp-certbox"><summary>Certifications <b>'+certs.length+'</b></summary><div class="sp-certs">'+certHtml+'</div></details>'
+      +'</div><form method="dialog" class="cfg-act sp-act">'+(accounts?'<button type="button" class="btn primary" data-pp-acc>Sales accounts ('+accounts+')</button>':'')+(isMaster&&member.id?'<button type="button" class="btn" data-pp-edit>Edit profil</button>':'')+'<button class="btn" autofocus>Close</button></form>';
+    document.body.append(dlg);
+    dlg.addEventListener("close",()=>dlg.remove());
+    dlg.addEventListener("click",ev=>{
+      if(ev.target===dlg){dlg.close();return;}
+      if(ev.target.closest("[data-pp-acc]")){dlg.close();openPres(member.name);}
+      else if(ev.target.closest("[data-pp-edit]")){dlg.close();const b=document.querySelector('[data-iedit="member|'+CSS.escape(member.id)+'"]');if(b)b.click();}
+    });
+    dlg.showModal();
+    const isMgr=see&&!!member.email&&pKey(member.email)===pKey(ME&&ME.email);
+    if(see)directoryServices().then(d=>{const box=dlg.querySelector("[data-pach]");if(box)box.innerHTML=(isMgr?presalesManagerHtml(d.rows,member.name,d.history):"")+presalesAchievementHtml(d.rows,person).replace("Services tagged by year",isMgr?"Your own services by year":"Services tagged by year");}).catch(()=>{const box=dlg.querySelector("[data-pach]");if(box)box.textContent="Could not load services.";});
+  }
   function openSkillDetails(person){
     const rows=(SITE.skills||[]).filter(s=>String(s.person||"").trim().toLowerCase()===String(person||"").trim().toLowerCase()).filter(s=>String(s.cert||"").trim()||s.certFileName||s.certDate).sort((a,b)=>String(b.certDate||"").localeCompare(String(a.certDate||"")));
     const member=(SITE.members||[]).find(m=>String(m.name||"").trim().toLowerCase()===String(person||"").trim().toLowerCase())||{};
     const formatDate=value=>{if(!value)return "";const d=new Date(value+"T00:00:00");return isNaN(d)?esc(value):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});};
     $("skillDetailAvatar").innerHTML=member.photo?'<img alt="" src="'+esc(member.photo)+'">':esc(initials(person)); $("skillDetailName").textContent=person+" — Certifications"; $("skillDetailRole").textContent=[member.role,member.region].filter(Boolean).join(" · ")||"Presales Team Member";
     $("skillDetailList").innerHTML=rows.length?rows.map(s=>{const issuer=issuerForSkill(s), meta=[s.domain,formatDate(s.certDate)].filter(Boolean).map(esc).join(" · "); return '<article class="sk-detail-row">'+issuerHtml(issuer)+'<div class="sk-detail-info"><div class="sk-detail-name">'+esc(s.cert||"Certification")+'</div>'+(meta?'<div class="sk-detail-meta">'+meta+'</div>':'')+(s.note?'<div class="sk-detail-meta">'+esc(s.note)+'</div>':'')+'</div><div class="sk-detail-actions">'+(s.certFileName?'<a class="sk-detail-open" href="/api/certificate/'+encodeURIComponent(s.id)+'" target="_blank" rel="noopener">Open certificate ↗</a>':'<span class="sk-detail-meta">No file uploaded</span>')+(isMaster?'<button type="button" class="link sk-detail-edit" data-iedit="skill|'+esc(s.id)+'">Edit</button>':'')+'</div></article>';}).join(""):'<div class="sk-detail-empty">No certificates have been added for this Presales member.</div>';
+    if(presalesStatHtml(person))$("skillDetailList").insertAdjacentHTML("afterbegin",'<div class="pstat-wrap">'+presalesStatHtml(person)+'<div class="pach" data-pach role="status">Loading services tagged\u2026</div></div>');
+    if(canSeeDirectorySales()){
+      directoryServices().then(data=>{const box=$("skillDetailList").querySelector("[data-pach]"); if(box)box.innerHTML=presalesAchievementHtml(data.rows,person);}).catch(()=>{const box=$("skillDetailList").querySelector("[data-pach]"); if(box)box.textContent="Could not load services.";});
+    }
     if(member.email){
       $("skillDetailList").insertAdjacentHTML("afterbegin",'<div class="team-profile-contact"><label>Email <input type="text" readonly value="'+esc(member.email)+'"></label><button type="button" class="link" id="copyTeamEmail">Copy email</button></div>');
       $("copyTeamEmail").onclick=async event=>{
@@ -6336,7 +6739,7 @@ body.side-min .sidebar .brandbar .bl.has-me{margin-left:0}
   document.addEventListener("click",e=>{
     const salesContactEdit=e.target.closest("[data-scontact-edit]"); if(salesContactEdit){ e.preventDefault(); e.stopPropagation(); const [type,name]=salesContactEdit.dataset.scontactEdit.split("|"); const rec=(SITE.salesContacts||[]).find(c=>c.type===type&&String(c.name||"").trim().toLowerCase()===String(name||"").trim().toLowerCase())||{name,type,email:""}; openItem("salesContact",rec); $("itemTitle").textContent="Edit "+type+" email"; return; }
     const skillMember=e.target.closest("[data-skill-member]"); if(skillMember){ openSkillDetails(skillMember.dataset.skillMember); return; }
-    const teamMember=e.target.closest("[data-team-member]"); if(teamMember&&!e.target.closest("button,a,summary,details")){ openSkillDetails(teamMember.dataset.teamMember); return; }
+    const teamMember=e.target.closest("[data-team-member]"); if(teamMember&&!e.target.closest("button,a,summary,details")){ openPresalesProfile(teamMember.dataset.teamMember); return; }
     const profile=e.target.closest("[data-skill-profile]"); if(profile&&!e.target.closest("button,a")){ openSkillDetails(profile.dataset.skillProfile); return; }
     const addSkill=e.target.closest("[data-skill-add]"); if(addSkill){ openItem("skill"); $("f_person").value=addSkill.dataset.skillAdd; return; }
     const a=e.target.closest("[data-iedit],[data-idel]"); if(!a) return;
@@ -7288,6 +7691,7 @@ document.addEventListener("fullscreenchange",function(){ if(!document.fullscreen
 #quoteOwnerCards .quote-card:hover{transform:translateY(-4px);box-shadow:0 18px 29px #25453924}
 #quoteOwnerCards .quote-card[aria-pressed=true]{background:#d2f0e5;border-color:#72af9c}
 #quoteOwnerCards .quote-card span{font-size:clamp(16px,2vw,24px);font-weight:750;letter-spacing:-.04em}
+.quote-work-note{opacity:.7}#quoteWorkCards.qw-empty{display:block;margin-block:6px}.qw-note{margin:0;padding:8px 14px;border:1px dashed var(--line);border-radius:12px;font-size:.8rem;color:var(--muted)}#quoteWorkCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:10px}#quoteWorkCards .quote-card{padding:14px;border:1px solid var(--line);border-radius:13px;box-shadow:none;border-top:3px solid #b5832a}#quoteWorkCards .quote-card span{display:block;font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums}#quoteWorkCards .quote-card small{display:block;opacity:.7}
 .quote-delivery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.quote-delivery .quote-card{padding:12px;overflow-wrap:anywhere}@keyframes quotation-enter{from{opacity:0;translate:0 7px}to{opacity:1;translate:0 0}}
 @media(max-width:760px){#quoteOwnerCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#quoteOwnerCards .quote-card{animation:none;transition:none}}
@@ -7303,5 +7707,204 @@ document.addEventListener("fullscreenchange",function(){ if(!document.fullscreen
 .quote-breakdown summary span{font-weight:650;min-height:2.5em;line-height:1.25}
 .quote-breakdown summary small,#quoteOwnerCards .quote-card small{color:var(--muted);line-height:1.35}
 @media(max-width:760px){#quoteOwnerCards,.quote-breakdown-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></body>
+</style><style id="quotaProCss">
+/* Services Quota Pro: lapisan desain & animasi (hanya tampilan; tidak mengubah data/logika) */
+#psQuotations{--qa-ease:cubic-bezier(.2,.75,.2,1);--qa-a:#1f9d86;--qa-b:#974925}
+@keyframes qaUp{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes qaSlide{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes qaGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes qaGrowY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes qaShimmer{to{background-position:-100% 0,0 0}}
+@keyframes qaFlow{to{background-position:200% 50%}}
+@keyframes qaPulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}100%{box-shadow:0 0 0 12px rgba(52,211,153,0)}}
+@keyframes qaGlow{0%,100%{box-shadow:0 8px 20px rgba(151,73,37,.28)}50%{box-shadow:0 10px 28px rgba(151,73,37,.5)}}
+#psQuotations .qa-in{animation:qaUp .65s var(--qa-ease) both;animation-delay:calc(var(--qi,0)*65ms)}
+#psQuotations #quoteDetail.qa-slide{animation:qaSlide .5s var(--qa-ease) both}
+/* judul bagian: gradien mengalir + indikator live */
+#psQuotations #quoteWorkspace>[data-lsec=totals]>h2{position:relative;display:flex;align-items:center;gap:12px;overflow:hidden;background:linear-gradient(110deg,#0b2b26 0%,#145246 35%,#1f8a74 55%,#145246 75%,#0b2b26 100%);background-size:220% 100%;animation:qaFlow 16s linear infinite;box-shadow:0 14px 34px rgba(11,43,38,.28)}
+#psQuotations #quoteWorkspace>[data-lsec=totals]>h2::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#34d399;animation:qaPulse 2s ease-out infinite}
+#psQuotations #quoteWorkspace>[data-lsec=totals]>h2::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 120px at 85% -40%,rgba(255,255,255,.22),transparent 70%);pointer-events:none}
+/* kartu: angkat saat hover, sorotan mengikuti kursor, tekan */
+#psQuotations :is(#quoteCombined,#quoteOwnerCards,#quoteList) .quote-card{position:relative;transition:transform .3s var(--qa-ease),box-shadow .3s,border-color .3s,background-color .3s;background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(31,157,134,.16),transparent 62%)}
+#psQuotations :is(#quoteCombined,#quoteOwnerCards,#quoteList) .quote-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,58,52,.18)}
+#psQuotations :is(#quoteCombined,#quoteOwnerCards,#quoteList) .quote-card:active{transform:translateY(-1px) scale(.985)}
+#psQuotations #quoteCombined .quote-card span{font-size:clamp(1rem,8cqw,1.5rem)}
+#psQuotations #quoteCombined .quote-card:nth-child(1){border-left:4px solid #1f9d86}
+#psQuotations #quoteCombined .quote-card:nth-child(2){border-left:4px solid #6d7df0}
+#psQuotations #quoteCombined .quote-card:last-child{background-image:linear-gradient(120deg,#0b2b26,#14554a,#1f8a74,#0b2b26);background-size:240% 100%;animation:qaFlow 12s linear infinite;border:0;box-shadow:0 14px 30px rgba(11,43,38,.3)}
+/* kartu owner: aksen warna per divisi */
+#psQuotations #quoteOwnerCards .quote-card{border-top:0;border-left:4px solid var(--oc,#229781)}
+#psQuotations #quoteOwnerCards .quote-card[data-quote-owner="TSS Infrastructure"]{--oc:#197867}
+#psQuotations #quoteOwnerCards .quote-card[data-quote-owner="TSS Integration"]{--oc:#974925}
+#psQuotations #quoteOwnerCards .quote-card[data-quote-owner="TSS PMO"]{--oc:#6d7df0}
+#psQuotations #quoteOwnerCards .quote-card[data-quote-owner="TSS SMO"]{--oc:#2f9fd8}
+#psQuotations #quoteOwnerCards .quote-card[aria-pressed="true"]{box-shadow:0 0 0 2px var(--oc),0 18px 38px rgba(16,58,52,.2);transform:translateY(-3px)}
+/* daftar quotation: penanda terpilih */
+#psQuotations #quoteList .quote-card[aria-pressed="true"]{border-color:#1f9d86;box-shadow:inset 5px 0 0 #1f9d86,0 14px 30px rgba(16,58,52,.16);transform:translateX(5px)}
+#psQuotations #quoteList .quote-card small{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;letter-spacing:.02em;opacity:.8}
+#psQuotations #quoteList.qa-skel{color:transparent;min-height:260px;border-radius:20px;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.85) 50%,transparent 80%) 200% 0/200% 100%,rgba(120,150,145,.16);animation:qaShimmer 1.2s linear infinite}
+/* panel detail */
+@media(min-width:900px){#psQuotations .quote-layout{align-items:start}#psQuotations #quoteDetail{position:sticky;top:72px}}
+#psQuotations #quoteDetail .btn.primary{animation:qaGlow 3s ease-in-out infinite}
+#psQuotations #quoteDetail :is(button,.btn){transition:transform .2s var(--qa-ease),box-shadow .2s}
+#psQuotations #quoteDetail :is(button,.btn):hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(16,58,52,.16)}
+/* ranking & annual: bar tumbuh */
+#psQuotations .quote-rank-track i,#psQuotations .annual-track i{transform-origin:left center;animation:qaGrow 1s var(--qa-ease) .2s both}
+#psQuotations .quote-ranked-item{transition:transform .25s var(--qa-ease),background-color .25s}
+#psQuotations .quote-ranked-item:hover{transform:translateX(4px)}
+#psQuotations .annual-stat{transition:transform .3s var(--qa-ease),box-shadow .3s}
+#psQuotations .annual-stat:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(16,58,52,.14)}
+#psQuotations .annual-stat strong.annual-negative::before{content:"▼ ";font-size:.7em}
+#psQuotations .annual-stat strong.annual-positive::before{content:"▲ ";font-size:.7em}
+#psQuotations .annual-header{background:linear-gradient(110deg,#0b2b26,#145246 45%,#1f8a74,#0b2b26);background-size:220% 100%;animation:qaFlow 18s linear infinite}
+#psQuotations .prop-view{transition:background-color .3s,color .3s,transform .2s var(--qa-ease)}
+#psQuotations .prop-view:active{transform:scale(.95)}
+#psQuotations #quoteOwnerCards{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.quote-rank-source{margin:-4px 0 6px;font-size:.78rem;color:var(--muted)}
+#psQuotations .quote-rank-share{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#1f9d8620;color:#157060;font-size:.72rem;font-weight:700;vertical-align:1px}
+#psQuotations .quote-ranking+.quote-ranking .quote-rank-share{background:#97492520;color:#7b3a1d}
+#psQuotations .quote-rank-number.qr-m1,#psQuotations .quote-rank-number.qr-m2,#psQuotations .quote-rank-number.qr-m3{color:#2b2100;box-shadow:inset 0 1px 0 #ffffffb0,0 3px 8px rgba(0,0,0,.18)}
+#psQuotations .quote-rank-number.qr-m1{background:linear-gradient(145deg,#fde68a,#f5b52e)}
+#psQuotations .quote-rank-number.qr-m2{background:linear-gradient(145deg,#f1f5f9,#b8c4d0);color:#1f2a36}
+#psQuotations .quote-rank-number.qr-m3{background:linear-gradient(145deg,#f6c9a3,#c9803f);color:#3a1d05}
+#psQuotations .quote-rank-number.qr-m1{animation:qaPulse 2.6s ease-out infinite;--qpc:245,181,46}
+@media(prefers-reduced-motion:reduce){#psQuotations *,#psQuotations *::before,#psQuotations *::after{animation:none!important;transition:none!important}}
+</style>
+<script id="quotaProJs">
+(function(){
+  var root=document.getElementById("psQuotations"); if(!root||!window.MutationObserver) return;
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var sig=new Map(), last=new Map(), pending=0;
+  var STAG="#quoteCombined .quote-card,#quoteOwnerCards .quote-card,#quoteList .quote-card,#quoteBySales .quote-ranking,.annual-stat,.annual-panel";
+  var COUNT="#quoteCombined .quote-card span,#quoteOwnerCards .quote-card span";
+  function parse(t){var m=/^([+−-]?)Rp([\d.]+)(?:,(\d+))?$/.exec(t.trim()); if(!m) return null; return {sign:m[1],v:parseFloat(m[2].replace(/\./g,"")+(m[3]?"."+m[3]:""))}}
+  function show(el,p,v){var s=Math.round(v).toLocaleString("id-ID"); el.textContent=p.sign+"Rp"+s}
+  function count(el,key){
+    var text=el.textContent, p=parse(text); if(!p||reduce) return;
+    var from=last.has(key)?last.get(key):0; last.set(key,p.v); if(from===p.v) return;
+    var t0=performance.now(), dur=1000; el.setAttribute("aria-label",text);
+    (function step(now){var k=Math.min(1,(now-t0)/dur), e=k===1?1:1-Math.pow(2,-10*k); if(k<1){show(el,p,from+(p.v-from)*e); requestAnimationFrame(step)} else el.textContent=text})(t0);
+  }
+  function process(){
+    pending=0;
+    root.querySelectorAll(COUNT).forEach(function(el,i){ if(el.dataset.qaC) return; el.dataset.qaC="1"; count(el,(el.closest("#quoteCombined")?"c":"o")+i+(el.closest(".quote-card").dataset.quoteOwner||"")); });
+    var groups=new Map();
+    root.querySelectorAll(STAG).forEach(function(el){ if(el.classList.contains("qa-seen")) return; var host=el.parentElement; (groups.get(host)||groups.set(host,[]).get(host)).push(el); });
+    groups.forEach(function(list,host){
+      var id=(host.id||host.className||"h")+"|"+host.textContent.length+host.textContent.slice(0,80);
+      var changed=sig.get(host.id||host.className)!==id; sig.set(host.id||host.className,id);
+      list.forEach(function(el,i){ el.classList.add("qa-seen"); if(changed&&!reduce){ el.style.setProperty("--qi",Math.min(i,9)); el.classList.add("qa-in"); } });
+    });
+    var d=root.querySelector("#quoteDetail"), ds=d&&d.textContent;
+    if(d&&ds&&sig.get("detail")!==ds){ sig.set("detail",ds); if(!reduce){ d.classList.remove("qa-slide"); void d.offsetWidth; d.classList.add("qa-slide"); } }
+    var l=root.querySelector("#quoteList"); if(l) l.classList.toggle("qa-skel",/^Loading/i.test(l.textContent.trim()));
+  }
+  var mo=new MutationObserver(function(ms){ if(pending) return; for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++){ if(a[j].nodeType===1){ pending=requestAnimationFrame(process); return; } } if(ms[i].target.id==="quoteList"){ pending=requestAnimationFrame(process); return; } } });
+  mo.observe(root,{childList:true,subtree:true});
+  root.addEventListener("pointermove",function(e){ var c=e.target.closest&&e.target.closest(".quote-card"); if(!c) return; var r=c.getBoundingClientRect(); c.style.setProperty("--mx",(e.clientX-r.left)+"px"); c.style.setProperty("--my",(e.clientY-r.top)+"px"); },{passive:true});
+  process();
+})();
+</script>
+<style id="salesProCss">
+#orgBreakdown .org-row{display:block;position:static;grid-template-columns:none}#orgBreakdown .org-row summary{display:grid;width:auto;gap:6px 12px;padding:12px 4px}#orgBreakdown .org-row summary span{min-height:0;line-height:1.3}#orgBreakdown .org-row summary .org-name{font-weight:650}#orgBreakdown .org-detail{width:auto}
+.org-tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--bg-soft,#e8f1ee);margin:6px 0 8px}
+.org-tab{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}.org-tab.on{background:var(--surface,#fff);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.org-list{list-style:none;margin:0;padding:0}.org-row{border-top:1px solid var(--line)}.org-list>.org-row:first-child{border-top:0}.quote-breakdown .org-row summary:after,.quote-breakdown .org-row[open] summary:after{content:none!important}
+.org-row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:12px 4px}
+.org-row summary::-webkit-details-marker{display:none}.org-row summary:hover{background:var(--bg-soft,#eff6f3)}
+.org-name small{font-size:12px;opacity:.6;font-weight:600;margin-left:4px}.org-row summary .quote-rank-track{grid-column:2 / -1}
+.org-row summary strong::after{content:"\25BE";margin-left:8px;font-size:11px;opacity:.5}.org-row[open] summary strong::after{content:"\25B4"}
+.org-detail{padding:2px 8px 14px 44px}.org-detail p{margin:0 0 6px;font-size:12px;opacity:.7}
+#orgBreakdown .org-sub{display:block;grid-template-columns:none;border-top:1px dashed var(--line)}
+#orgBreakdown .org-sub>summary{list-style:none;cursor:pointer;padding:6px 0;display:grid;grid-template-columns:minmax(0,1fr) auto 42px auto;gap:10px;align-items:baseline;font-size:13px}
+#orgBreakdown .org-sub>summary::-webkit-details-marker{display:none}#orgBreakdown .org-sub>summary:after{content:none!important}#orgBreakdown .org-sub>summary:hover b{text-decoration:underline}
+#orgBreakdown .org-sub>summary strong::after{content:"\25BE";margin-left:6px;font-size:10px;opacity:.45}#orgBreakdown .org-sub[open]>summary strong::after{content:"\25B4"}
+#orgBreakdown .org-cust{padding:2px 0 10px 14px;border-left:2px solid var(--line);margin:0 0 6px 4px}
+#orgBreakdown .org-c{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;padding:3px 0;opacity:.9}#orgBreakdown .org-c strong{font-weight:600}
+#orgBreakdown .org-more{display:block;grid-template-columns:none}#orgBreakdown .org-more>summary{display:block;cursor:pointer;list-style:none;font-size:12px;opacity:.65;padding:3px 0}#orgBreakdown .org-more>summary:after{content:none!important}#orgBreakdown .org-more>summary::-webkit-details-marker{display:none}
+#orgBreakdown .org-open{display:inline-block;margin-top:4px;font-size:12px;color:inherit;opacity:.65}
+.org-detail .org-m{display:grid;grid-template-columns:minmax(0,1fr) auto 42px auto;gap:10px;align-items:baseline;padding:5px 0;border-top:1px dashed var(--line);font-size:13px}.org-detail .org-m a{color:inherit;text-decoration:none;font-weight:600}.org-detail .org-m a:hover{text-decoration:underline}.org-detail .org-m small{opacity:.6;margin-left:6px}.org-detail .org-m span{opacity:.6;text-align:right;font-size:12px}.org-detail .org-m strong{text-align:right}
+.own-cust{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}.own-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.own-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 6px 3px 12px;border-radius:999px;background:var(--accent-soft,#e1f3ee);font-size:13px}.own-chip button{border:0;background:transparent;cursor:pointer;font-size:16px;line-height:1;color:inherit}
+.own-add{display:flex;gap:8px}.own-add input{flex:1;min-width:0;padding:7px 12px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--surface);color:inherit}
+.pmgr{margin:6px 0 4px}.pmgr-line{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.pmgr-line small{display:block;font-size:11.5px;opacity:.7}.pmgr-line.team{background:var(--accent-soft,#e1f3ee)}.pmgr-line.own{margin-top:10px;border-style:dashed}
+.pmgr-v{text-align:right}.pmgr-v b{font-size:19px;display:block;white-space:nowrap}
+.pmgr-list{list-style:none;margin:8px 0 0;padding:0 6px}.pmgr-list li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line);font-size:13px}.pmgr-list small{opacity:.65}
+.sprof .sp-chips{display:flex;flex-wrap:wrap;gap:6px}.sprof .sp-chips span{font-size:12px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--bg-soft,#e8f1ee);border:1px solid var(--line)}.sprof .sp-certs{display:flex;flex-direction:column;gap:8px}.sprof .sp-body{max-height:56vh;overflow:auto}
+.q-pchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:inherit;border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;cursor:pointer;margin:2px 4px 2px 0}
+.q-pchip:hover{border-color:var(--accent,#157060);background:var(--accent-soft,#e1f3ee)}.q-pchip small{font-weight:700;color:var(--accent,#157060)}
+.sp-certbox{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 12px}.sp-certbox summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:11px 0;font-weight:700;font-size:13px}.sp-certbox summary::-webkit-details-marker{display:none}.sp-certbox summary b{font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg-soft,#e8f1ee)}.sp-certbox summary::after{content:"\25BE";margin-left:auto;transition:transform .2s}.sp-certbox[open] summary::after{transform:rotate(180deg)}.sp-certbox[open] .sp-certs{padding-bottom:12px}
+.pach-h{margin:14px 0 6px;font-size:13px}.pach-y{margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.pach-yh{display:flex;justify-content:space-between;gap:8px;font-size:13px}.pach ul{list-style:none;margin:8px 0 0;padding:0}.pach li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px dashed var(--line);font-size:13px}.pach li small{display:block;opacity:.65}
+.ps-mem .srank{position:absolute;top:12px;right:12px;z-index:2;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;color:#2b2100;box-shadow:0 3px 8px rgba(0,0,0,.2),inset 0 1px 0 #ffffffb0}
+.ps-mem .srank.r1{background:linear-gradient(145deg,#fde68a,#f5b52e)}.ps-mem .srank.r2{background:linear-gradient(145deg,#f1f5f9,#b8c2cc)}.ps-mem .srank.r3{background:linear-gradient(145deg,#f6d2b0,#cd8a52)}
+.pstat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr) minmax(0,.8fr);gap:8px;width:100%;margin-top:10px}
+.pstat span{padding:6px 7px;border-radius:12px;background:var(--bg-soft,#eff6f3);border:1px solid var(--line);text-align:left}
+.pstat span{min-width:0}.pstat small{display:block;font-size:10.5px;font-weight:600;opacity:.75}.pstat b{font-size:12.5px;white-space:nowrap}
+.pstat-note{margin:4px 0 0;font-size:11px;opacity:.65;width:100%;text-align:left}
+.pstat-wrap{margin-bottom:12px}.pstat-wrap .pstat b{font-size:17px}
+#psSales .scard.sp .shead,#psSales .scard.sp .pstack{cursor:pointer}
+dialog.sprof{width:min(720px,94vw);padding:0;overflow:hidden}
+.sprof .sp-hero{display:flex;gap:22px;align-items:center;padding:26px 28px;color:#fff;background:linear-gradient(120deg,color-mix(in srgb,var(--tc) 55%,#06201b),var(--tc))}
+.sprof .sp-av{position:relative;flex:none;width:112px;height:112px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px var(--tc),0 12px 28px rgba(0,0,0,.3);background:#f6ecd4;color:#5a3d0c;display:grid;place-items:center;font-size:38px;font-weight:800}
+.sprof .sp-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sprof .sp-top{position:absolute;right:-8px;bottom:2px;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;color:#2b2100;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.sprof .sp-top.r1{background:linear-gradient(145deg,#fde68a,#f5b52e)}.sprof .sp-top.r2{background:linear-gradient(145deg,#f1f5f9,#b8c2cc)}.sprof .sp-top.r3{background:linear-gradient(145deg,#f6d2b0,#cd8a52)}
+.sprof .sp-id{min-width:0}.sprof .sp-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.sprof h2{margin:4px 0 10px;font-size:28px;line-height:1.1;color:#fff}
+.sprof .sp-line{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.sprof .sp-team{background:#fff;color:#10231f;font-size:12px;font-weight:800;padding:5px 14px;border-radius:99px}
+.sprof .sp-off{background:#fde2e2;color:#9b1c1c;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.sprof .sp-lead{font-size:13px;opacity:.9}
+.sprof .sp-body{padding:20px 28px 6px;display:flex;flex-direction:column;gap:14px}
+.sprof .sp-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sprof .sp-ic{width:34px;height:34px;border-radius:50%;background:var(--bg-soft,#e8f1ee);display:grid;place-items:center;flex:none}.sprof .sp-ic svg{width:17px;height:17px}
+.sprof .sp-row>a{font-weight:500}
+.sprof .sp-pres{display:flex;flex-wrap:wrap;gap:8px 16px}.sprof .sp-p{display:inline-flex;align-items:center;gap:8px;font-size:14px}.sprof .sp-p small{color:var(--tc);font-weight:700}
+.sprof .sp-p .pav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;overflow:hidden}.sprof .sp-p .pav img{width:100%;height:100%;object-fit:cover}
+.sprof .sp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.sprof .sp-stat{padding:12px 14px;border-radius:14px;background:var(--bg-soft,#eff6f3);border:1px solid var(--line)}.sprof .sp-stat small{display:block;font-size:11.5px;font-weight:600;opacity:.75}.sprof .sp-stat b{font-size:21px}
+.sprof .sp-act{padding:16px 28px 22px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:560px){.sprof .sp-hero{flex-direction:column;text-align:center}.sprof .sp-stats{grid-template-columns:1fr}}
+#psSales .scard.sp .srank{position:absolute;top:12px;right:12px;z-index:2;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;color:#2b2100;box-shadow:0 3px 8px rgba(0,0,0,.2),inset 0 1px 0 #ffffffb0}
+#psSales .scard.sp .srank.r1{background:linear-gradient(145deg,#fde68a,#f5b52e)}
+#psSales .scard.sp .srank.r2{background:linear-gradient(145deg,#f1f5f9,#b8c2cc)}
+#psSales .scard.sp .srank.r3{background:linear-gradient(145deg,#f6d2b0,#cd8a52)}
+/* Kartu sales: banner dan cincin avatar berwarna per tim (melengkapi desain kartu yang ada) */
+#psSales .scard.sp{--tcd:color-mix(in srgb,var(--tc) 58%,#000)}
+#psSales .scard.sp::before{background:linear-gradient(110deg,var(--tcd),var(--tc) 55%,color-mix(in srgb,var(--tc) 55%,#fff))}
+#psSales .scard.sp .savatar{background:color-mix(in srgb,var(--tc) 16%,#fff);color:var(--tcd);box-shadow:0 0 0 2px var(--tc);transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+#psSales .scard.sp:hover .savatar{transform:scale(1.08) rotate(-3deg)}
+#psSales .scard.sp .ssub{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-size:11.5px;color:var(--muted)}
+#psSales .scard.sp .steam{padding:1px 9px;border-radius:99px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tcd);font-weight:700;letter-spacing:.02em}
+#psSales .scard.sp{transition:transform .3s cubic-bezier(.2,.75,.2,1),box-shadow .3s,border-color .2s}
+#psSales .scard.sp:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(16,40,52,.16);border-color:var(--tc)}
+#psSales .scard.sp .se{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;color:var(--muted)}
+#psSales .scard.sp .scontact{display:flex;justify-content:center;gap:8px;margin:2px 0 4px}
+#psSales .scard.sp .sbtn{display:inline-flex;align-items:center;gap:6px;height:32px;margin:0!important;padding:0 14px!important;width:auto!important;border-radius:99px!important;border:1px solid color-mix(in srgb,var(--tc) 35%,transparent)!important;background:color-mix(in srgb,var(--tc) 10%,var(--surface))!important;color:var(--tcd)!important;font:600 12px/1 inherit;text-decoration:none;cursor:pointer;transition:transform .2s cubic-bezier(.2,.75,.2,1),background-color .2s,box-shadow .2s}
+#psSales .scard.sp .sbtn svg{width:15px!important;height:15px!important;flex:none}
+#psSales .scard.sp .sbtn:hover{background:var(--tc)!important;color:#fff!important;transform:translateY(-2px);box-shadow:0 8px 16px color-mix(in srgb,var(--tc) 35%,transparent)}
+#psSales .scard.sp .sbtn:active{transform:scale(.95)}
+#psSales .scard.sp .sbtn.ok{background:var(--tc)!important;color:#fff!important}
+#psSales .scard.sp .sbtn:focus-visible{outline:2px solid var(--tc);outline-offset:2px}
+#psSales .scard.sp .pstack{display:flex;align-items:center;gap:10px;min-width:0}
+#psSales .scard.sp .pav-row{display:flex;flex:none}
+#psSales .scard.sp .pav{width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:2px solid var(--surface);margin-right:-9px;display:grid;place-items:center;overflow:hidden;font-size:11px;font-weight:800;transition:transform .25s cubic-bezier(.2,.75,.2,1)}
+#psSales .scard.sp .pav img{width:100%;height:100%;object-fit:cover}
+#psSales .scard.sp .pav:hover{transform:translateY(-4px) scale(1.12);z-index:2}
+#psSales .scard.sp .pmore{background:var(--bg);color:var(--muted)}
+#psSales .scard.sp .pnames{display:flex;flex-direction:column;min-width:0;margin-left:10px;font-size:12px;line-height:1.35}
+#psSales .scard.sp .pnames small{font-size:10px;font-weight:700;color:var(--tcd);text-transform:uppercase;letter-spacing:.04em}
+#psSales .scard.sp .pnames span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#psSales .scard.sp,#psSales .scard.sp .savatar{transition:none}#psSales .scard.sp:hover,#psSales .scard.sp:hover .savatar{transform:none}}
+
+/* inventory polish */
+@media(min-width:681px){#viewDash .dsum,#pgInventaris #viewDash .dsum{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(172px,1fr))!important;overflow:visible!important;gap:12px!important}#viewDash .dsum .stat{grid-column:auto!important;flex:initial}#viewDash .dsum .stat:nth-last-child(-n+2){grid-column:auto!important}}
+.ia-fold>summary{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;cursor:pointer;list-style:none;margin-bottom:12px}.ia-fold>summary::-webkit-details-marker{display:none}.ia-fold>summary h2{margin:0}.ia-sub{color:var(--muted);font-size:.85rem}.ia-fold>summary::after{content:"\25BE";margin-left:auto;font-size:14px;color:var(--muted);transition:transform .2s}.ia-fold:not([open])>summary::after{transform:rotate(-90deg)}
+.hb .row{grid-template-columns:minmax(96px,34%) minmax(0,1fr) 34px!important}
+.tl-empty .tl-none{margin:14px 0 6px;padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--muted);font-size:.85rem}
+.exp-card .ex-d.bad{color:var(--bad)}
+</style>
+</body>
 </html>
